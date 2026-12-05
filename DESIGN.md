@@ -6,7 +6,7 @@ Firecrawl’s December 5, 2026 capture of [akashpanchal.com](https://akashpancha
 
 ## Editorial direction
 
-Lead with Akash’s current engineering responsibility and CV, then his specific ownership of the multi-turn Mastra runtime. Distinguish independent projects from employer work. Each project shows what the product does, what Akash built, the stack, a real product screenshot, and a live or source link. The case-study spread follows the text and project artifact pairing in [metic. on Mobbin](https://mobbin.com/sites/sections/5f78a717-de9a-41a3-8ef8-aa38290f460e). [Retool’s case-study section](https://mobbin.com/sites/sections/4cfb5ef9-6a98-4c24-8952-04c4f4d0a0d0) shows the outcome alongside the work. The runtime details come from the Salesforce Agentic Content Studio entry in the career record.
+Use the editorial author reference as a single spread: Akash’s name, portrait, current engineering responsibility, CV and one linked essay. Put the Mastra runtime details in one paragraph. Feature VibeFrames and Evercall first, with the remaining projects in an expandable index. Distinguish independent projects from employer work. Each project shows what the product does, what Akash built, the stack, a real product screenshot, and a live or source link. The case-study spread follows the text and project artifact pairing in [metic. on Mobbin](https://mobbin.com/sites/sections/5f78a717-de9a-41a3-8ef8-aa38290f460e). [Retool’s case-study section](https://mobbin.com/sites/sections/4cfb5ef9-6a98-4c24-8952-04c4f4d0a0d0) shows the outcome alongside the work. The runtime details come from the Salesforce Agentic Content Studio entry in the career record.
 
 ## Visual system
 
