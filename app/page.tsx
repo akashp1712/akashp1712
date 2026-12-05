@@ -3,13 +3,12 @@ import "./portfolio.css";
 import Writing from "@/components/writing";
 import Contact from "@/components/contact";
 import Experience from "@/components/experience";
-import HarnessLab from "@/components/harness-lab";
 import Intro from "@/components/intro";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
 
 const headline = "Akash Panchal — AI Agent & Harness Engineer";
-const summary = "Explore a hands-on agent harness with intelligent model routing, skills, tools, and evals.";
+const summary = "Akash Panchal’s engineering portfolio: agent runtimes, model routing, tools, evals, and the systems behind his shipped projects.";
 export const metadata = {
   title: { absolute: headline },
   description: summary,
@@ -24,24 +23,23 @@ export default function Home() {
       <Projects />
       <Experience />
       <Writing />
-      <section className="home-col folio-lab" aria-labelledby="signal-title"><HarnessLab /></section>
       <AuthoredSkills />
-      <section className="home-col" aria-labelledby="education-heading">
-        <h2 id="education-heading">Education</h2>
-        <ul className="grid gap-4">
-          {[
-            ["NU", "Nirma University, Ahmedabad", "Master’s degree in Computer Science", "2014–2016"],
-            ["NS", "NSIT, Jetalpur, Ahmedabad", "Bachelor of Engineering in Computer Science", "2009–2013"],
-          ].map(([initials, school, degree, dates]) => (
-            <li key={school} className="flex items-center gap-3">
-              <span aria-hidden="true" className="profile-employer shrink-0 !text-xs font-semibold text-neutral-700">{initials}</span>
-              <div className="profile-role flex-1"><strong>{school}</strong><small>{degree}</small></div>
-              <span className="profile-date">{dates}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
       <Skills />
+      <section className="home-col notebook-cards" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <div className="degree-grid">
+          {[
+            ["Master’s degree in Computer Science", "Nirma University", "Ahmedabad", "2014–2016"],
+            ["Bachelor of Engineering in Computer Science", "NSIT", "Jetalpur, Ahmedabad", "2009–2013"],
+          ].map(([degree, school, location, dates]) => (
+            <article className="degree-card" key={school}>
+              <p className="degree-dates">{dates}</p>
+              <h3>{degree}</h3>
+              <p>{school} · {location}</p>
+            </article>
+          ))}
+        </div>
+      </section>
       <Contact />
     </main>
   );
