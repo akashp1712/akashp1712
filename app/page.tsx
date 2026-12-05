@@ -9,11 +9,23 @@ import Intro from "@/components/intro";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
 
+const headline = "Akash Panchal — AI Agent & Harness Engineer";
+const summary = "Explore a hands-on agent harness with intelligent model routing, skills, tools, and evals.";
+export const metadata = {
+  title: { absolute: headline },
+  description: summary,
+  openGraph: { title: headline, description: summary, type: "website", images: [{ url: "/harness-social.png", width: 1200, height: 630, alt: "Inside an agent run, by Akash Panchal" }] },
+  twitter: { card: "summary_large_image", title: headline, description: summary, images: ["/harness-social.png"] },
+};
+
 export default function Home() {
   return (
     <main className="portfolio flex flex-col items-center">
       <ProfileDock />
       <Intro />
+      <Projects />
+      <AgentWalkthrough />
+      <Writing />
       <AuthoredSkills />
       <Experience />
       <section className="home-col" aria-labelledby="education-heading">
@@ -32,9 +44,6 @@ export default function Home() {
         </ul>
       </section>
       <Skills />
-      <Projects />
-      <AgentWalkthrough />
-      <Writing />
       <Contact />
     </main>
   );

@@ -411,3 +411,71 @@ body:has(.profile-dock) { padding-top: 6rem; }
   .dock-contact .dock-label { position: static; padding: 0; color: inherit; background: transparent; opacity: 1; visibility: visible; font-weight: 600; }
   body:has(.profile-dock) > button.fixed { bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
+
+/* Agent harness identity */
+body:has(.signal-home) { padding-top: 0; --paper: #f5f6ef; --paper-raised: #fcfdf8; --ink: #192820; --ink-soft: #47584d; --accent: #35553b; background: var(--paper); }
+.dark body:has(.signal-home) { --paper: #151e19; --paper-raised: #202c23; --ink: #f1f5e8; --ink-soft: #c0cbbc; --accent: #d5ff77; }
+.portfolio:has(.signal-home) { --ink-stroke: var(--accent); --marker: #d5ff77; }
+.signal-home, .portfolio:has(.signal-home) .home-col { width: 100%; max-width: 76rem; padding-inline: clamp(1.2rem,5vw,4rem); }
+.signal-home { color: var(--ink); }
+.signal-mast,.signal-mast nav,.signal-signature,.signal-byline,.signal-links,.signal-links a,.signal-lab header,.signal-lab header span,.signal-lab footer,.signal-lab button,.signal-lab label,.signal-lab figcaption { display:flex; align-items:center; }
+.signal-mast { min-height:5rem; justify-content:space-between; border-bottom:1px solid var(--line); }
+.signal-signature { gap:.65rem; font-size:1.05rem; font-weight:650; letter-spacing:-.045em; }
+.signal-signature svg { background:var(--ink); color:var(--paper); width:2rem; height:2rem; padding:5px; border-radius:50%; }
+.signal-mast nav { gap:clamp(.75rem,3vw,2rem); font-size:.9rem; }
+.signal-mast a,.signal-links a,.signal-lab footer a,.signal-lab button { min-height:44px; align-content:center; }
+.signal-mast a:hover,.signal-lab footer a:hover { text-decoration:underline; text-underline-offset:4px; }
+.signal-spread { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,5rem); align-items:center; padding:clamp(3rem,7vw,6.5rem) 0; border-bottom:1px solid var(--line); margin-bottom:3.5rem; }
+.signal-byline { gap:.7rem; font-size:.88rem; font-weight:600; }
+.signal-byline img { border-radius:100%; width:38px; height:38px; object-fit:cover; }
+.portfolio .signal-bio h1 { margin:1.55rem 0; font-size:clamp(3.65rem,6.45vw,6rem); font-weight:550; line-height:.96; letter-spacing:-.078em; }
+.signal-bio em { font-family:Georgia,serif; font-weight:400; letter-spacing:-.075em; color:var(--accent); }
+.signal-bio p { max-width:46ch; line-height:1.65; color:var(--ink-soft); font-size:1.06rem; }
+.signal-links { gap:1.3rem; margin:1.55rem 0 .8rem; font-weight:600; }
+.signal-links a { gap:.5rem; }
+.signal-links a:first-child { background:var(--ink); color:var(--paper); padding:.6rem 1.15rem; border-radius:2rem; }
+.signal-bio small { color:var(--ink-soft); font-size:.82rem; }
+.signal-lab { background:#172920; color:#eff6eb; padding:clamp(1.2rem,2.5vw,2rem); border-radius:1.2rem; overflow:hidden; scroll-margin:1rem; }
+.signal-lab header,.signal-lab label,.signal-lab footer { justify-content:space-between; gap:.5rem; }
+.signal-lab header { margin-bottom:1.55rem; font-family:var(--font-mono),monospace; font-size:.81rem; }
+.signal-lab header span,.signal-lab button { gap:.5rem; }
+.signal-lab header svg { color:#d5ff77; }
+.signal-lab header small { font-size:.78rem; color:#c2d4c7; }
+.portfolio .signal-lab h2 { font-size:clamp(1.65rem,3vw,2.45rem); margin:0; line-height:1.1; color:inherit; }
+.signal-lab p { color:#c2d4c7; font-size:.95rem; line-height:1.5; margin-top:.4rem; }
+.signal-lab footer { margin-top:.3rem; border-top:1px solid #43564a; font-size:.84rem; }
+.signal-lab footer a { text-decoration:underline; text-underline-offset:4px; }
+.signal-status { font-size:.83rem; color:#d5ff77; overflow-wrap:anywhere; }
+.signal-lab :is(button,input,a):focus-visible { outline:2px solid #d5ff77; outline-offset:2px; }
+.portfolio .profile-projects .template-heading { text-align:left; }
+.portfolio .profile-projects .template-heading > span { display:none; }
+.portfolio:has(.signal-home) .home-col:not(.profile-projects):not(.runtime-section) { max-width:57rem; }
+@media(max-width:740px) { .signal-spread { grid-template-columns:1fr; gap:2rem; padding:2.5rem 0; } .signal-mast { min-height:4rem; } }
+@media(max-width:370px) { .signal-mast nav { gap:.5rem; } .signal-signature { font-size:.95rem; } }
+
+.lab-task { margin-top:1.2rem; font: .86rem var(--font-mono),monospace; }
+.lab-task select { background:#283f32; color:#eff6eb; border:1px solid #738c7c; border-radius:.35rem; padding:.4rem .55rem; min-height:40px; }
+.lab-layers { width:100%; margin:.3rem 0; background-image:radial-gradient(#44594a .7px,transparent .9px); background-size:10px 10px; }
+.lab-stages { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid #536d5b; border-radius:.45rem; overflow:hidden; }
+.lab-stages button { justify-content:center; font-size:.88rem; }
+.lab-stages button[aria-pressed=true] { background:#d5ff77; color:#1a2a20; }
+.lab-result { padding:.85rem 0; min-height:6.7rem; }
+.lab-result strong { font-family:var(--font-mono),monospace; font-size:1.05rem; }
+.signal-lab .lab-result p { margin-top:.25rem; }
+.signal-lab footer button:first-child { text-decoration:underline; text-underline-offset:4px; }
+.signal-spread { margin-bottom:0; }
+.bot-note { display:flex; align-items:center; gap:clamp(1.5rem,4vw,4rem); padding:2rem 0; border-bottom:1px solid var(--line); margin-bottom:3.5rem; }
+.portfolio .bot-note h2 { font:italic 1.85rem Georgia,serif; letter-spacing:-.045em; margin-bottom:.4rem; }
+.bot-note p { max-width:69ch; font-size:1rem; line-height:1.55; color:var(--ink-soft); }
+.bot-scene { display:flex; align-items:center; justify-content:center; gap:.25rem; min-width:9rem; color:var(--ink); }
+.little-bot { width:38px; height:38px; }
+.bot-2 { width:32px; transform:rotate(-8deg); }
+.bot-scene span { color:var(--accent); font-size:.85rem; }
+@media(prefers-reduced-motion:no-preference) {
+  .bot-note:is(:hover,:focus-within) .bot-1,.bot-1 { animation:bot-hop .85s steps(4,end) 2; }
+  .bot-2 { animation:bot-hop .85s .28s steps(4,end) 2; }
+  @keyframes bot-hop { 45% { transform:translateY(-5px) rotate(7deg); } }
+  .layer-on path { animation:layer-light .25s ease-out; }
+  @keyframes layer-light { from { opacity:.48; } }
+}
+@media(max-width:600px) { .bot-note { align-items:flex-start; flex-direction:column; gap:.65rem; } .bot-scene { min-width:0; } }
