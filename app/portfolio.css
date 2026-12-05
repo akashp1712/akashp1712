@@ -467,15 +467,16 @@ body:has(.signal-home) { padding-top: 0; --paper: #f5f6ef; --paper-raised: #fcfd
 .bot-note { display:flex; align-items:center; gap:clamp(1.5rem,4vw,4rem); padding:2rem 0; border-bottom:1px solid var(--line); margin-bottom:3.5rem; }
 .portfolio .bot-note h2 { font:italic 1.85rem Georgia,serif; letter-spacing:-.045em; margin-bottom:.4rem; }
 .bot-note p { max-width:69ch; font-size:1rem; line-height:1.55; color:var(--ink-soft); }
-.bot-scene { display:flex; align-items:center; justify-content:center; gap:.25rem; min-width:9rem; color:var(--ink); }
-.little-bot { width:38px; height:38px; }
-.bot-2 { width:32px; height:32px; filter:hue-rotate(156deg); transform:rotate(-8deg); }
-.bot-scene span { color:var(--accent); font-size:.85rem; }
+ .bot-note h2 { flex:0 0 min(16rem,35%); }
+.bot-note a { display:inline-block; padding:.5rem 0; text-decoration:underline; text-underline-offset:4px; }
+.lab-crew { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin:1rem 0 .1rem; }
+.lab-crew > div { display:flex; align-items:center; gap:.5rem; }
+.lab-crew svg { flex-shrink:0; }
+.lab-crew b,.lab-crew small { display:block; line-height:1.3; }
+.lab-crew b { font-size:.9rem; }
+.lab-crew small { font-size:.79rem; color:#c2d4c7; }
 @media(prefers-reduced-motion:no-preference) {
-  .bot-note:is(:hover,:focus-within) .bot-1,.bot-1 { animation:bot-hop .85s steps(4,end) 2; }
-  .bot-2 { animation:bot-hop .85s .28s steps(4,end) 2; }
-  @keyframes bot-hop { 45% { transform:translateY(-5px) rotate(7deg); } }
   .layer-on path { animation:layer-light .25s ease-out; }
   @keyframes layer-light { from { opacity:.48; } }
 }
-@media(max-width:600px) { .bot-note { align-items:flex-start; flex-direction:column; gap:.65rem; } .bot-scene { min-width:0; } }
+@media(max-width:600px) { .bot-note { align-items:flex-start; flex-direction:column; gap:.65rem; } .bot-note h2 { flex:auto; } }

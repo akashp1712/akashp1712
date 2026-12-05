@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AgentFace } from "agentfaces/react";
 import { FiActivity, FiLink2 } from "react-icons/fi";
 
 const stages = ["Route", "Skill", "Tool", "Eval"] as const;
@@ -71,6 +72,14 @@ export default function HarnessLab() {
       <option value="video">Plan a video</option><option value="title">Rename a scene</option></select></label>
     <Layers active={active} />
     <div className="lab-stages" role="group" aria-label="Inspect a stage">{stages.map((s,i) => <button key={s} type="button" aria-pressed={active===i} onClick={() => { setActive(i); setFeedback(""); }}>{s}</button>)}</div>
+    <div className="lab-crew" aria-label="Agent teammates">
+      <div><AgentFace seed="maker" shape="square" color="#b8d682" size={40} decorative state={active === 3 ? "handing-off" : active === 0 ? "thinking" : "working"} />
+        <span><b>Maker</b><small>{active === 3 ? "Handing off" : ["Choosing a model", "Loading a skill", "Calling a tool"][active]}</small></span>
+      </div>
+      <div><AgentFace seed="reviewer" shape="circle" color="#a597dc" size={40} decorative state={active < 3 ? "waiting" : timeout ? "needs-you" : "done"} />
+        <span><b>Reviewer</b><small>{active < 3 ? "Waiting for evidence" : timeout ? "Needs your help" : "Verified the edit"}</small></span>
+      </div>
+    </div>
     <div className="lab-result" aria-live="polite"><strong>{outcomes[active][0]}</strong><p>{outcomes[active][1]}</p></div>
     <footer><button aria-pressed={timeout} onClick={() => { setTimeoutMode(!timeout); setActive(3); setFeedback(""); }}>{timeout ? "Restore tool response" : "Simulate tool timeout"}</button><button onClick={share}><FiLink2 aria-hidden />Share run</button></footer>
     <div role="status" className="signal-status">{feedback}</div>

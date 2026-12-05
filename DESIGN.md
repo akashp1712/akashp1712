@@ -12,7 +12,7 @@ Lead with the harness. Let a visitor compare routing for a short edit and a mult
 
 ## Visual system
 
-Use folio paper #F5F6EF, ink #192820, and muted text #47584D. The lab has its own dark surface #172920. Signal lime #D5FF77 identifies the selected layer and stage. The homepage reuses the site’s IBM Plex typography, with Georgia italic on “harness” and the personal note. Keep navigation icons paired with words. The small Grok-inspired bots are original soft, two-eyed mascots inspired by the [Grok Bot Marketplace](https://x.ai/bot/marketplace). Their two short hops and the selected-layer fade respect reduced motion.
+Use folio paper #F5F6EF, ink #192820, and muted text #47584D. The lab has its own dark surface #172920. Signal lime #D5FF77 identifies the selected layer and stage. The homepage reuses the site’s IBM Plex typography, with Georgia italic on “harness” and the personal note. Keep navigation icons paired with words. The lab uses [AgentFaces](https://ajibadedapo.github.io/agentfaces/) for Maker and Reviewer, with explicit text labels for each state. [Turnstone](https://myturnstone.ai/) gives each teammate a distinct job and stages the interaction on the homepage. [OpenBot](https://open.bot/) surfaces actions that require approval. [Ando](https://www.ando.so/) shows people and agents working in a shared thread. For this portfolio the transfer of responsibility happens at the eval: the Maker hands over and the Reviewer either verifies the result or asks for help. The demo is simulated. AgentFaces supplies the motion and follows the OS reduced-motion preference.
 
 ## Sharing
 
