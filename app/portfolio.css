@@ -469,7 +469,7 @@ body:has(.signal-home) { padding-top: 0; --paper: #f5f6ef; --paper-raised: #fcfd
 .bot-note p { max-width:69ch; font-size:1rem; line-height:1.55; color:var(--ink-soft); }
 .bot-scene { display:flex; align-items:center; justify-content:center; gap:.25rem; min-width:9rem; color:var(--ink); }
 .little-bot { width:38px; height:38px; }
-.bot-2 { width:32px; transform:rotate(-8deg); }
+.bot-2 { width:32px; height:32px; filter:hue-rotate(156deg); transform:rotate(-8deg); }
 .bot-scene span { color:var(--accent); font-size:.85rem; }
 @media(prefers-reduced-motion:no-preference) {
   .bot-note:is(:hover,:focus-within) .bot-1,.bot-1 { animation:bot-hop .85s steps(4,end) 2; }

@@ -12,7 +12,7 @@ Lead with the harness. Let a visitor compare routing for a short edit and a mult
 
 ## Visual system
 
-Use folio paper #F5F6EF, ink #192820, and muted text #47584D. The lab has its own dark surface #172920. Signal lime #D5FF77 identifies the selected layer and stage. The homepage reuses the site’s IBM Plex typography, with Georgia italic on “harness” and the personal note. Keep navigation icons paired with words. The small Grok-inspired bots are original pixel drawings. Their two short hops and the selected-layer fade respect reduced motion.
+Use folio paper #F5F6EF, ink #192820, and muted text #47584D. The lab has its own dark surface #172920. Signal lime #D5FF77 identifies the selected layer and stage. The homepage reuses the site’s IBM Plex typography, with Georgia italic on “harness” and the personal note. Keep navigation icons paired with words. The small Grok-inspired bots are original soft, two-eyed mascots inspired by the [Grok Bot Marketplace](https://x.ai/bot/marketplace). Their two short hops and the selected-layer fade respect reduced motion.
 
 ## Sharing
 

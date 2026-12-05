@@ -1,20 +1,7 @@
-const sprite = [
-  "   ##    ##   ",
-  "    ######    ",
-  "  ##########  ",
-  " ############ ",
-  " ###  ##  ### ",
-  " ###  ##  ### ",
-  " ############ ",
-  "  ####  ####  ",
-  "   ########   ",
-  "   ##    ##   ",
-];
+import Image from "next/image";
 
 function Bot({ variant }: { variant: number }) {
-  return <svg className={`little-bot bot-${variant}`} viewBox="0 0 14 12" shapeRendering="crispEdges" aria-hidden="true">
-    {sprite.flatMap((row, y) => Array.from(row).map((v, x) => v === "#" ? <rect key={x+"-"+y} x={x} y={y+1} width="1" height="1" fill="currentColor" /> : null))}
-  </svg>;
+  return <Image src="/little-bot.webp" width={44} height={44} alt="" className={`little-bot bot-${variant}`} />;
 }
 
 export default function BotNote() {
