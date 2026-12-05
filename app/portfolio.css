@@ -422,7 +422,7 @@ body:has(.signal-home) { padding-top:0; }
 body:has(.signal-home) .reading-backdrop { background:#fafafa; }
 body:has(.signal-home) .theme-control { display:none; }
 .portfolio:has(.signal-home) { --ink-stroke:#404040; --marker:#e5e5e5; }
-.signal-home,.portfolio:has(.signal-home) .home-col { width:100%; max-width:72rem; padding-inline:clamp(1.1rem,5vw,4rem); }
+.portfolio .signal-home,.portfolio:has(.signal-home) .home-col { width:100%; max-width:var(--notebook-width); padding-inline:var(--notebook-gutter); }
 .signal-home { font-family:Arial,Helvetica,sans-serif; }
 .signal-mast,.signal-mast nav,.signal-signature,.signal-links,.signal-links a,.signal-lab header,.signal-lab h2,.signal-lab footer,.signal-lab button,.lab-task { display:flex; align-items:center; }
 .signal-mast { min-height:4.5rem; justify-content:space-between; border-bottom:1px solid var(--line); }
@@ -474,7 +474,7 @@ body:has(.signal-home) .theme-control { display:none; }
 .bot-note a { display:inline-block; margin-top:.6rem; text-decoration:underline; text-underline-offset:4px; font-size:.9rem; }
 .portfolio .profile-projects .template-heading { text-align:left; }
 .portfolio .profile-projects .template-heading > span { display:none; }
-.portfolio:has(.signal-home) .home-col:not(.profile-projects):not(.runtime-section) { max-width:57rem; }
+
 @media(max-width:720px) {
   .signal-bio,.bot-note { grid-template-columns:1fr; gap:1.2rem; }
   .bench-body { grid-template-columns:1fr; }
@@ -493,7 +493,7 @@ body:has(.signal-home) .theme-control { display:none; }
 @font-face { font-family:"Portfolio Fraunces"; src:url("/type/fraunces-400.woff2") format("woff2"); font-weight:400; font-display:swap; }
 body:has(.folio-intro) { --paper:#fcfcfa; --ink:#202421; --ink-soft:#424945; --line:#d6dbd7; --link:#244b54; }
 .portfolio:has(.folio-intro) { --font-sans:"Portfolio Plex",system-ui,sans-serif; --font-display:"Portfolio Fraunces",Georgia,serif; font:400 1.1rem/1.6 var(--font-sans); }
-.portfolio .signal-home,.portfolio:has(.folio-intro) .home-col { max-width:68rem; padding-inline:clamp(1.25rem,4.8vw,3.5rem); }
+
 .portfolio .signal-home { font-family:var(--font-sans); }
 .folio-nav,.folio-nav div,.folio-links,.folio-record { display:flex; align-items:center; flex-wrap:wrap; }
 .folio-nav { justify-content:space-between; min-height:4.3rem; border-bottom:1px solid var(--line); }
@@ -552,7 +552,7 @@ body:has(.notebook) .reading-backdrop { background:var(--paper); }
 .notebook .folio-nav { font-family:var(--typewriter); border-color:var(--line); }
 .notebook-sign { font-weight:700; }
 .notebook-spread { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:2rem; align-items:center; padding:2rem 0; }
-.notebook-copy > p { font:400 clamp(1.07rem,1.55vw,1.18rem)/1.6 var(--font-sans); max-width:48ch; margin:.7rem 0; }
+.notebook-copy > p { font:400 clamp(1.07rem,1.55vw,1.18rem)/1.6 var(--font-sans); max-width:60ch; margin:.7rem 0; }
 .notebook-copy .notebook-role { font:400 .9rem/1.45 var(--typewriter); margin:0 0 1rem; color:var(--ink-soft); }
 .portfolio .notebook h1 { font:700 clamp(2.4rem,4.5vw,4rem)/1.12 var(--typewriter); letter-spacing:-.055em; margin:0 0 1.15rem; }
 .notebook h1 mark { color:inherit; background:linear-gradient(177deg,transparent 46%,#ebc675 47% 87%,transparent 88%); }

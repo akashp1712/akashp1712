@@ -1,11 +1,9 @@
 import AuthoredSkills from "@/components/authored-skills";
-import AgentWalkthrough from "@/components/agent-walkthrough";
 import "./portfolio.css";
 import Writing from "@/components/writing";
 import Contact from "@/components/contact";
 import Experience from "@/components/experience";
 import HarnessLab from "@/components/harness-lab";
-import BotNote from "@/components/bot-note";
 import Intro from "@/components/intro";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
@@ -26,8 +24,7 @@ export default function Home() {
       <Projects />
       <Experience />
       <Writing />
-      <section className="home-col folio-lab" aria-labelledby="signal-title"><HarnessLab /><BotNote /></section>
-      <AgentWalkthrough />
+      <section className="home-col folio-lab" aria-labelledby="signal-title"><HarnessLab /></section>
       <AuthoredSkills />
       <section className="home-col" aria-labelledby="education-heading">
         <h2 id="education-heading">Education</h2>
