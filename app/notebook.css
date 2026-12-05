@@ -7,9 +7,9 @@
 :root, body.site-notebook {
   --notebook-width:90rem;
   --notebook-gutter:clamp(.85rem,2.5vw,2.25rem);
-  --paper:#f5f0e5; --paper-raised:#fffcf5; --ink:#24221c;
-  --ink-soft:#47443a; --ink-faint:#655f50; --accent:#704915;
-  --accent-soft:#efe4cb; --line:#cfc8b6; --line-soft:#e0d8c7; --marker:#ebc675;
+  --paper:#fff; --paper-raised:#fafafa; --ink:#242424;
+  --ink-soft:#484848; --ink-faint:#606060; --accent:#704915;
+  --accent-soft:#efe4cb; --line:#d9d9d9; --line-soft:#e8e8e8; --marker:#ebc675;
   --font-sans:"Notebook Sans",system-ui,sans-serif;
   --font-display:ui-monospace,"Courier New",monospace;
   --font-mono:ui-monospace,"Courier New",monospace;

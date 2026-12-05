@@ -413,13 +413,7 @@ body:has(.profile-dock) { padding-top: 6rem; }
 }
 
 /* Light portfolio and interactive agent workbench */
-html:has(.signal-home),html body:has(.signal-home) {
-  --paper:#fafafa; --paper-raised:#fff; --ink:#171717; --ink-soft:#525252; --ink-faint:#626262;
-  --accent:#171717; --accent-soft:#f2f2f2; --line:#dedede; --line-soft:#ededed;
-  color-scheme:light; background:var(--paper); color:var(--ink);
-}
 body:has(.signal-home) { padding-top:0; }
-body:has(.signal-home) .reading-backdrop { background:#fafafa; }
 body:has(.signal-home) .theme-control { display:none; }
 .portfolio:has(.signal-home) { --ink-stroke:#404040; --marker:#e5e5e5; }
 .portfolio .signal-home,.portfolio:has(.signal-home) .home-col { width:100%; max-width:var(--notebook-width); padding-inline:var(--notebook-gutter); }
@@ -546,7 +540,6 @@ body:has(.folio-intro) { --paper:#fcfcfa; --ink:#202421; --ink-soft:#424945; --l
 }
 
 /* A graphite drawing on light drafting paper. */
-html:has(.notebook),html body:has(.notebook) { --paper:#f5f0e5; --paper-raised:#fffcf5; --ink:#24221c; --ink-soft:#47443a; --line:#cfc8b6; background:var(--paper); }
 body:has(.notebook) .reading-backdrop { background:var(--paper); }
 .notebook { --typewriter:ui-monospace,"Courier New",monospace; }
 .notebook .folio-nav { font-family:var(--typewriter); border-color:var(--line); }
@@ -586,7 +579,7 @@ body:has(.notebook) .reading-backdrop { background:var(--paper); }
   margin:0 0 .65rem; font:600 clamp(1.25rem,1.85vw,1.6rem)/1.25 var(--font-sans); color:var(--ink); letter-spacing:-.025em;
 }
 .notebook-cards article p { font:400 clamp(1.06rem,1.4vw,1.18rem)/1.55 var(--font-sans); color:var(--ink-soft); }
-.capability-card:first-child { grid-column:span 2; background:#f2e5c6; border-color:#c8ad71; }
+.capability-card:first-child { grid-column:span 2; background:#faf8f2; border-color:#d7cba9; }
 .capability-card:first-child h3 { font-size:clamp(1.5rem,2.4vw,2rem); }
 .capability-card a { display:inline-flex; align-items:center; min-height:44px; margin-top:.4rem; text-decoration:underline; text-underline-offset:3px; }
 .degree-card { border-top:3px solid #b5a786; }
