@@ -4,7 +4,6 @@ import "./portfolio.css";
 import Writing from "@/components/writing";
 import Contact from "@/components/contact";
 import Experience from "@/components/experience";
-import ProfileDock from "@/components/profile-dock";
 import Intro from "@/components/intro";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
@@ -21,7 +20,6 @@ export const metadata = {
 export default function Home() {
   return (
     <main className="portfolio flex flex-col items-center">
-      <ProfileDock />
       <Intro />
       <Projects />
       <AgentWalkthrough />
