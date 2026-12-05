@@ -4,6 +4,8 @@ import "./portfolio.css";
 import Writing from "@/components/writing";
 import Contact from "@/components/contact";
 import Experience from "@/components/experience";
+import HarnessLab from "@/components/harness-lab";
+import BotNote from "@/components/bot-note";
 import Intro from "@/components/intro";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
@@ -22,10 +24,11 @@ export default function Home() {
     <main className="portfolio flex flex-col items-center">
       <Intro />
       <Projects />
-      <AgentWalkthrough />
-      <Writing />
-      <AuthoredSkills />
       <Experience />
+      <Writing />
+      <section className="home-col folio-lab" aria-labelledby="signal-title"><HarnessLab /><BotNote /></section>
+      <AgentWalkthrough />
+      <AuthoredSkills />
       <section className="home-col" aria-labelledby="education-heading">
         <h2 id="education-heading">Education</h2>
         <ul className="grid gap-4">
