@@ -15,12 +15,12 @@ const skills = [
 
 function SkillList({ items }: { items: ReadonlyArray<(typeof skills)[number]> }) {
   return (
-    <ul className="divide-y divide-[var(--line)]">
+    <ul className="skill-library">
       {items.map(([name, description]) => (
         <li key={name}>
-          <a href={catalogue + "/tree/HEAD/" + name} className="group block py-2">
-            <strong className="font-mono text-sm group-hover:underline">{name} ↗</strong>
-            <span className="block text-sm text-[var(--ink-soft)]">{description}</span>
+          <a href={catalogue + "/tree/HEAD/" + name} className="skill-entry">
+            <strong>{name} ↗</strong>
+            <span>{description}</span>
           </a>
         </li>
       ))}
@@ -30,7 +30,7 @@ function SkillList({ items }: { items: ReadonlyArray<(typeof skills)[number]> })
 
 export default function AuthoredSkills() {
   return (
-    <section className="home-col" id="agent-skills">
+    <section className="home-col notebook-cards authored-skills" id="agent-skills">
       <h2>Agent skills I built</h2>
       <SkillList items={skills.slice(0, 3)} />
       <a className="portfolio-button portfolio-button--secondary my-3" href={catalogue}>
