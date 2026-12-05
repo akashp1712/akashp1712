@@ -70,7 +70,7 @@ export default function BuildingEvercallPage() {
           I built the voice agent with LiveKit, WebRTC and Python. A working browser agent was the
           first milestone. Connecting it to a phone number via SIP brought the same workflow to callers.
         </p>
-        <Link href="/#runtime" className="ed-link mt-3 inline-flex min-h-[44px] items-center">Try an example voice-agent trace</Link>
+        <Link href="/articles/voice-agents-hard-problems" className="ed-link mt-3 inline-flex min-h-[44px] items-center">Read the voice agent engineering notes</Link>
       </section>
 
       <h2 className="mb-5 text-2xl font-semibold">Build log</h2>

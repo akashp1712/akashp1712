@@ -2,8 +2,8 @@ import "./globals.css";
 import "./_reading/reading.css";
 import { fraunces, jetbrainsMono, hankenGrotesk } from "./_reading/fonts";
 import Footer from "@/components/footer";
-import ThemeSwitch from "@/components/theme-switch";
-import ThemeContextProvider from "@/context/theme-context";
+import Header from "@/components/header";
+import "./notebook.css";
 import { siteConfig } from "@/lib/site";
 import { profile } from "@/lib/profile";
 
@@ -138,21 +138,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="overflow-x-hidden" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})();`,
-          }}
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body
-        className={`${fraunces.variable} ${jetbrainsMono.variable} ${hankenGrotesk.variable} reading-root relative pt-24 sm:pt-32 overflow-x-hidden`}
+        className={`${fraunces.variable} ${jetbrainsMono.variable} ${hankenGrotesk.variable} reading-root site-notebook relative overflow-x-hidden`}
       >
         <script
           type="application/ld+json"
@@ -161,11 +148,9 @@ export default function RootLayout({
         {/* Warm paper backdrop pinned to the viewport */}
         <div aria-hidden className="reading-backdrop" />
 
-        <ThemeContextProvider>
-          {children}
-          <Footer />
-          <ThemeSwitch />
-        </ThemeContextProvider>
+        <Header />
+        {children}
+        <Footer />
       </body>
     </html>
   );

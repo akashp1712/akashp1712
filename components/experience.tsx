@@ -3,7 +3,7 @@ import { experiencesData } from "@/lib/data";
 
 export default function Experience() {
   return (
-    <section id="experience" className="home-col profile-experience">
+    <section id="experience" className="home-col notebook-cards profile-experience">
       <h2>Work experience</h2>
       {experiencesData.map((role) => (
         <details key={role.title}>

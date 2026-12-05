@@ -22,7 +22,7 @@ export default function ThemeSwitch() {
             ? "Switch to dark theme"
             : "Switch to light theme"
       }
-      className="fixed bottom-5 right-5 z-40 w-[3rem] h-[3rem] backdrop-blur-[0.5rem] shadow-2xl rounded-full flex items-center justify-center hover:scale-[1.15] active:scale-105 transition-all"
+      className="theme-control fixed bottom-5 right-5 z-40 w-[3rem] h-[3rem] backdrop-blur-[0.5rem] shadow-2xl rounded-full flex items-center justify-center hover:scale-[1.15] active:scale-105 transition-all"
       style={{
         background: "color-mix(in oklab, var(--paper-raised) 88%, transparent)",
         border: "1px solid var(--line)",

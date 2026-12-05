@@ -1,37 +1,24 @@
 import type { projectsData } from "@/lib/data";
 import Link from "next/link";
-import { ProjectDetail } from "./portfolio-motion";
-import { BsArrowUpRight } from "react-icons/bs";
+import Image from "next/image";
 
 type ProjectProps = (typeof projectsData)[number];
 
 export default function Project(project: ProjectProps) {
-  const { title, description, contribution, hyperlink, tags, kind, imageUrl } = project;
-  const isEvercall = title === "Evercall";
-
-  return (
-    <article className="project-panel">
-      <figure className="project-panel__preview">
-        <figcaption>{new URL(hyperlink).hostname}</figcaption>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={imageUrl} alt={"imageAlt" in project ? project.imageAlt : `${title} product screenshot`} loading="lazy" decoding="async" />
-      </figure>
-      <div className="project-panel__copy">
-        <p className="project-panel__kind">{kind}</p>
-        <h3>{title}</h3>
-        <p>{description}</p>
-        <ProjectDetail title={title}>
-          {contribution.lead}<mark className="ink-highlight">{contribution.focus}</mark>{" "}{contribution.detail}
-        </ProjectDetail>
-        <ul aria-label="Technologies">
-          {tags.map((tag) => <li key={tag}>{tag}</li>)}
-        </ul>
-        <div className="project-panel__links">
-          {isEvercall && <Link href="/building-evercall">Read the case study</Link>}
-          {"source" in project && <a href={project.source}>View source</a>}
-          <a href={hyperlink} target="_blank" rel="noopener noreferrer">Visit {title} <BsArrowUpRight aria-hidden /></a>
-        </div>
+  const { title, description, contribution, hyperlink, tags, imageUrl } = project;
+  return <article className="folio-project">
+    <div className="folio-project-copy">
+      <h3><a href={hyperlink}>{title}</a></h3>
+      <p>{description} {contribution.lead}{contribution.focus} {contribution.detail}</p>
+      <p className="folio-stack">{tags.join(" · ")}</p>
+      <div className="folio-links">
+        {title === "Evercall" && <Link href="/building-evercall">Case study</Link>}
+        {"source" in project && <a href={project.source}>View source</a>}
+        <a href={hyperlink}>Visit {title}</a>
       </div>
-    </article>
-  );
+    </div>
+    <a href={hyperlink} className="folio-project-image" aria-label={`Explore ${title}`}>
+      <Image src={imageUrl} width={960} height={570} sizes="(max-width: 650px) 90vw, 480px" alt={"imageAlt" in project ? project.imageAlt : `${title} product screenshot`} />
+    </a>
+  </article>;
 }

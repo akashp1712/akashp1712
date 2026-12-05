@@ -1,0 +1,17 @@
+# Akash Panchal · Agent harness engineering
+
+## Homepage audit
+
+Firecrawl’s December 5, 2026 capture of [akashpanchal.com](https://akashpanchal.com) showed a narrow, centered introduction, circular portrait, yellow text highlight, and white background. It identified IBM Plex Sans and near-black #18181B for text and links. The runtime walkthrough appeared after authored skills, work history, education, technical skills, and projects. A reader could see what Akash does without seeing how he thinks through a run.
+
+## Editorial direction
+
+Use the sketchbook reference for the opening spread: warm paper, a graphite portrait drawn from Akash’s headshot, typewriter headings and one ochre marker highlight. Pair readable engineering copy with the CV, project index and a linked essay. Put the Mastra runtime details in one paragraph. Feature VibeFrames and Evercall first, with the remaining projects in an expandable index. Distinguish independent projects from employer work. Each project shows what the product does, what Akash built, the stack, a real product screenshot, and a live or source link. The case-study spread follows the text and project artifact pairing in [metic. on Mobbin](https://mobbin.com/sites/sections/5f78a717-de9a-41a3-8ef8-aa38290f460e). [Retool’s case-study section](https://mobbin.com/sites/sections/4cfb5ef9-6a98-4c24-8952-04c4f4d0a0d0) shows the outcome alongside the work. The runtime details come from the Salesforce Agentic Content Studio entry in the career record.
+
+## Visual system
+
+Use self-hosted Fraunces for the name and section headings, and IBM Plex Sans for reading and navigation. The project description and contribution stay together. On phones, copy precedes each screenshot. The lab follows projects, career history and writing. The lab uses [AgentFaces](https://ajibadedapo.github.io/agentfaces/) for Maker and Reviewer, with explicit text labels for each state. [Turnstone](https://myturnstone.ai/) gives each teammate a distinct job and stages the interaction on the homepage. [OpenBot](https://open.bot/) surfaces actions that require approval. [Ando](https://www.ando.so/) shows people and agents working in a shared thread. For this portfolio the transfer of responsibility happens at the eval: the Maker hands over and the Reviewer either verifies the result or asks for help. The demo is simulated. AgentFaces supplies the motion and follows the OS reduced-motion preference.
+
+## Sharing
+
+Share run copies a link containing the task, active stage, and tool outcome. A recipient can reopen the same example without an account. Link previews use a 1200 × 630 editorial card. To evaluate the design after launch, test whether independent visitors can explain the timeout outcome and whether a shared link leads a second visitor into the demo.

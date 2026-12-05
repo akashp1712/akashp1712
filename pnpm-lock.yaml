@@ -26,6 +26,9 @@ importers:
       '@types/react-dom':
         specifier: 18.2.6
         version: 18.2.6
+      agentfaces:
+        specifier: 0.4.1
+        version: 0.4.1(react@18.2.0)
       autoprefixer:
         specifier: 10.4.14
         version: 10.4.14(postcss@8.4.24)
@@ -86,6 +89,21 @@ importers:
         version: 3.3.6
 
 packages:
+
+  agentfaces@0.4.1:
+    resolution: {integrity: sha512-OuEmyYBE7DnJMh4DVBSh/GXtnEANVGtTLUQWM5km3aeJrhAXXzivmcj7ns+J7F+mANJXMrcWYz2nwCwjbZMQcg==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      react: '>=18'
+      react-native: '>=0.72'
+      react-native-svg: '>=13'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-native:
+        optional: true
+      react-native-svg:
+        optional: true
 
   '@alloc/quick-lru@5.2.0':
     resolution: {integrity: sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==}
@@ -2933,6 +2951,10 @@ packages:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
 snapshots:
+
+  agentfaces@0.4.1(react@18.2.0):
+    optionalDependencies:
+      react: 18.2.0
 
   '@alloc/quick-lru@5.2.0': {}
 

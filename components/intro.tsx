@@ -1,29 +1,19 @@
-import { PressLink } from "./portfolio-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { FiFileText, FiGithub } from "react-icons/fi";
 
 export default function Intro() {
-  return (
-    <section id="home" className="home-col portfolio-hero">
-      <div className="profile-greeting">
-        <div>
-          <div className="profile-byline">Akash Panchal · AI systems engineer at Salesforce</div>
-          <h1>I build AI agent harnesses for <mark className="ink-highlight">content generation</mark> and voice.</h1>
-          <p>My agents turn video briefs into editable scenes and phone calls into booked jobs.</p>
-        </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/akash-headshot-tshirt.jpg" alt="Akash Panchal" width={96} height={96} />
+  return <section id="home" className="signal-home notebook">
+    <header className="notebook-spread">
+      <div className="notebook-copy">
+        <p className="notebook-role">AI systems engineer · Salesforce</p>
+        <h1>I build the harness<br />behind <mark>AI agents.</mark></h1>
+        <p>I’m Akash. At Salesforce, I designed the Mastra runtime for Marketing Cloud Content Studio. It gives agents memory, skills, tools, and a way to bring a human into the loop.</p>
+        <p>My work spans model routing, tool execution, and the evals that tell us when a run needs another look.</p>
+        <div className="notebook-links"><a href="#projects">Explore my work</a><a href="/CV.pdf"><FiFileText aria-hidden />View CV</a><a href="https://github.com/akashp1712"><FiGithub aria-hidden />GitHub</a></div>
       </div>
-      <div className="profile-about">
-        <h2>About</h2>
-        <dl className="profile-facts">
-          <div><dt>Open to</dt><dd>AI agent and voice engineering roles.</dd></div>
-          <div><dt>Experience</dt><dd>Ten years across Salesforce, Amazon and McAfee.</dd></div>
-          <div><dt>Today</dt><dd>I lead development of the agent runtime for Salesforce Marketing Cloud Content Studio.</dd></div>
-        </dl>
-        <div className="hero-actions">
-          <PressLink className="portfolio-button" href="#contact">Get in touch</PressLink>
-          <PressLink className="portfolio-button portfolio-button--secondary" href="/CV.pdf">View CV</PressLink>
-        </div>
-      </div>
-    </section>
-  );
+      <Image className="notebook-portrait" src="/akash-graphite.webp" width={840} height={1050} sizes="(max-width: 700px) 125px, (max-width: 1400px) 42vw, 560px" priority alt="Graphite portrait of Akash Panchal" />
+    </header>
+    <div className="folio-record"><span>Engineering note</span><Link href="/articles/two-agent-harnesses">Two agent harnesses: Mastra and LangChain</Link></div>
+  </section>;
 }
