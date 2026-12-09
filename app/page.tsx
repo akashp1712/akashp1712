@@ -7,8 +7,8 @@ import Intro from "@/components/intro";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
 
-const headline = "Akash Panchal — AI Agent & Harness Engineer";
-const summary = "Akash Panchal’s engineering portfolio: agent runtimes, model routing, tools, evals, and the systems behind his shipped projects.";
+const headline = "Akash Panchal — AI Systems Engineer & Founder";
+const summary = "AI systems engineering, independent products, agent teammates and open-source skills by Akash Panchal.";
 export const metadata = {
   title: { absolute: headline },
   description: summary,
@@ -18,7 +18,7 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <main className="portfolio flex flex-col items-center">
+    <main className="portfolio studio-home flex flex-col items-center">
       <Intro />
       <Projects />
       <PublicationPreview />

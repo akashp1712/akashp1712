@@ -15,3 +15,8 @@ Use self-hosted Fraunces for the name and section headings, and IBM Plex Sans fo
 ## Sharing
 
 Share run copies a link containing the task, active stage, and tool outcome. A recipient can reopen the same example without an account. Link previews use a 1200 × 630 editorial card. To evaluate the design after launch, test whether independent visitors can explain the timeout outcome and whether a shared link leads a second visitor into the demo.
+
+
+## December 9 — Directory-inspired visual direction
+
+Supersedes the sketchbook visual direction for the home, project index, skills and bots directory. Reference: https://grok-bot.directory/ (branding extraction December 9: white #FFFFFF, primary #0A0A0A, muted #737373, secondary controls #F0F0F0, 68px hero / 20px section / 18px intro, pill controls). X VF is the reference font; use the existing platform's system sans stack instead of copying proprietary font files. Keep actual project images and distinct personal branding. Use compact rows with search, category filters, honest bot status, and expandable install/workflow details. Motion inspiration: 21st.dev's Animated Chip Tab, Motion Primitives and Animated Project Cards; original implementation using existing Framer Motion and lightweight CSS. Respect reduced motion, preserve keyboard access, and keep mobile navigation compact. No new animation dependency or copied brand artwork.
