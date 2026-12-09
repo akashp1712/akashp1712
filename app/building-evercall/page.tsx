@@ -1,21 +1,8 @@
 import Link from "next/link";
 import { BsArrowLeft } from "react-icons/bs";
-import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Building Evercall",
-  description:
-    "How I built a real-time voice agent to handle missed calls for Australian emergency plumbers.",
-  alternates: { canonical: `${siteConfig.url}/building-evercall` },
-  openGraph: {
-    title: "Building Evercall | Akash Panchal",
-    description:
-      "A technical case study on voice calls, booking and SMS follow-up.",
-    url: `${siteConfig.url}/building-evercall`,
-    type: "website",
-    images: [{ url: "/cover-voice-agents.png", width: 1200, height: 630 }],
-  },
-};
+export const metadata = pageMetadata("evercall", "/building-evercall", "Building Evercall", "A technical case study on real-time voice agents, missed calls, job triage, booking and customer follow-up.");
 
 const weeks = [
   {

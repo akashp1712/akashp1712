@@ -1,5 +1,5 @@
 import { articles } from "#site/content";
-import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import {
   FEATURED_ARTICLE_SLUG,
   WEBRTC_ARTICLE_SLUG,
@@ -11,34 +11,7 @@ import {
   type IndexPost,
 } from "@/components/writing-index";
 
-export const metadata = {
-  title: "Articles",
-  description:
-    "Field notes on production voice agents — WebRTC, latency, barge-in, turn-taking — and the engineering around them.",
-  keywords: [
-    "voice agents",
-    "WebRTC",
-    "LiveKit",
-    "production agents",
-    "real-time audio",
-  ],
-  alternates: { canonical: `${siteConfig.url}/articles` },
-  openGraph: {
-    title: "Articles | Akash Panchal",
-    description:
-      "Field notes on production voice agents — the hard problems, not the demo.",
-    url: `${siteConfig.url}/articles`,
-    type: "website",
-    images: [{ url: "/cover-webrtc-for-voice-agents.svg", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Articles | Akash Panchal",
-    description:
-      "Field notes on production voice agents — the hard problems, not the demo.",
-    images: ["/cover-webrtc-for-voice-agents.svg"],
-  },
-};
+export const metadata = pageMetadata("writing", "/articles", "Engineering articles", "Field notes by Akash Panchal on agent runtimes, MCP, A2A, real-time voice systems and production AI engineering.");
 
 function asIndex(post: (typeof articles)[number]): IndexPost {
   return {

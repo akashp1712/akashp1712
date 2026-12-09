@@ -14,7 +14,7 @@ export default function Intro() {
         <span className="studio-line"><span>Building useful</span></span>{" "}
         <span className="studio-line"><span>AI systems.</span></span>
       </h1>
-      <p className="studio-lede studio-enter" style={{ animationDelay: "120ms" }}>I’m an AI systems engineer at Salesforce and an independent founder. I build agent runtimes, real-time voice systems and open-source tools.</p>
+      <p className="studio-lede studio-enter" style={{ animationDelay: "120ms" }}>At Salesforce, I work on the agent runtime for Marketing Cloud Content Studio. Independently, I build voice AI products, personal agents and open-source tools.</p>
       <div className="studio-actions studio-enter" style={{ animationDelay: "180ms" }}>
         <Link href="/projects" className="studio-pill studio-pill-primary">Explore my work <FiArrowUpRight aria-hidden /></Link>
         <a href="/CV.pdf" className="studio-pill">View résumé</a>
