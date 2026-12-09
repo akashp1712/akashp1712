@@ -4,22 +4,8 @@ import { siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
-
-  const staticRoutes = ["", "/bots", "/skills", "/projects", "/tutorials", "/articles", "/building-evercall", "/harness", "/about.md", "/profile.json", "/llms.txt"].map((path) => ({
-    url: `${base}${path}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.8,
-  }));
-
-  const contentRoutes = [...tutorials, ...articles]
-    .filter((t) => !t.draft)
-    .map((t) => ({
-      url: `${base}${t.url}`,
-      lastModified: new Date(t.updatedAt ?? t.publishedAt),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    }));
-
+  // Canonical HTML pages only. Avoid fabricated lastModified dates.
+  const staticRoutes = ["/", "/bots", "/skills", "/projects", "/tutorials", "/articles", "/building-evercall", "/harness"].map(path => ({ url: base + path }));
+  const contentRoutes = [...tutorials, ...articles].filter(t => !t.draft).map(t => ({ url: base + t.url, lastModified: new Date(t.updatedAt ?? t.publishedAt) }));
   return [...staticRoutes, ...contentRoutes];
 }

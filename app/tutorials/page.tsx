@@ -1,5 +1,5 @@
 import { tutorials } from "#site/content";
-import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import { FEATURED_TUTORIAL_SLUG, isMastraSlug } from "@/lib/content-focus";
 import {
   FeaturedPost,
@@ -8,35 +8,7 @@ import {
   type IndexPost,
 } from "@/components/writing-index";
 
-export const metadata = {
-  title: "Tutorials",
-  description:
-    "Long-form tutorials on production voice agents — LiveKit, latency, barge-in, and the engineering that survives a real call.",
-  keywords: [
-    "voice agents",
-    "LiveKit",
-    "AI tutorials",
-    "production agents",
-    "TypeScript",
-    "Python",
-  ],
-  alternates: { canonical: `${siteConfig.url}/tutorials` },
-  openGraph: {
-    title: "Tutorials | Akash Panchal",
-    description:
-      "Long-form tutorials on production voice agents — LiveKit and the hard parts of a real call.",
-    url: `${siteConfig.url}/tutorials`,
-    type: "website",
-    images: [{ url: "/cover-livekit-voice-agents.svg", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tutorials | Akash Panchal",
-    description:
-      "Long-form tutorials on production voice agents — LiveKit and the hard parts of a real call.",
-    images: ["/cover-livekit-voice-agents.svg"],
-  },
-};
+export const metadata = pageMetadata("tutorials", "/tutorials", "Technical tutorials", "Practical illustrated tutorials on LiveKit, Mastra, agent harnesses, tools and evaluation.");
 
 function asIndex(post: (typeof tutorials)[number]): IndexPost {
   return {

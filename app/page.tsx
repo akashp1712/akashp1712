@@ -1,3 +1,6 @@
+import JsonLd from "@/components/json-ld";
+import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 import PublicationPreview from "@/components/publication-preview";
 import "./portfolio.css";
 import Writing from "@/components/writing";
@@ -7,18 +10,12 @@ import Intro from "@/components/intro";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
 
-const headline = "Akash Panchal — AI Systems Engineer & Founder";
-const summary = "AI systems engineering, independent products, agent teammates and open-source skills by Akash Panchal.";
-export const metadata = {
-  title: { absolute: headline },
-  description: summary,
-  openGraph: { title: headline, description: summary, type: "website", images: [{ url: "/harness-social.png", width: 1200, height: 630, alt: "Inside an agent run, by Akash Panchal" }] },
-  twitter: { card: "summary_large_image", title: headline, description: summary, images: ["/harness-social.png"] },
-};
+export const metadata = pageMetadata("home", "/", siteConfig.name, siteConfig.description, "/about.md");
 
 export default function Home() {
   return (
     <main className="portfolio studio-home flex flex-col items-center">
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", "@id": siteConfig.url + "/#profile", url: siteConfig.url + "/", name: siteConfig.name, mainEntity: { "@id": siteConfig.url + "/#person" }, isPartOf: { "@id": siteConfig.url + "/#website" } }} />
       <Intro />
       <Projects />
       <PublicationPreview />
@@ -26,20 +23,23 @@ export default function Home() {
       <Writing />
 
       <Skills />
-      <section className="home-col notebook-cards" aria-labelledby="education-heading">
+      <section className="home-col studio-education" aria-labelledby="education-heading">
         <h2 id="education-heading">Education</h2>
-        <div className="degree-grid">
+        <ul className="studio-education-list">
           {[
-            ["Master’s degree in Computer Science", "Nirma University", "Ahmedabad", "2014–2016"],
-            ["Bachelor of Engineering in Computer Science", "NSIT", "Jetalpur, Ahmedabad", "2009–2013"],
-          ].map(([degree, school, location, dates]) => (
-            <article className="degree-card" key={school}>
-              <p className="degree-dates">{dates}</p>
-              <h3>{degree}</h3>
-              <p>{school} · {location}</p>
-            </article>
+            ["Nirma University", "Master’s degree in Computer Science", "Ahmedabad", "2014–2016"],
+            ["NSIT", "Bachelor of Engineering in Computer Science", "Jetalpur, Ahmedabad", "2009–2013"],
+          ].map(([school, degree, location, dates]) => (
+            <li className="studio-education-row" key={school}>
+              <div>
+                <h3>{school}</h3>
+                <p>{degree}</p>
+                <p className="studio-education-location">{location}</p>
+              </div>
+              <span className="studio-education-years">{dates}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
       <Contact />
     </main>

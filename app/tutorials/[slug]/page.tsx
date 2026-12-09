@@ -21,15 +21,15 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: Props) {
   const post = getTutorial(params.slug);
-  if (!post) return {};
+  if (!post || post.draft) return { robots: { index: false, follow: false } };
 
-  const ogImage = post.coverImage ?? "/cover-voice-agents.png";
+  const ogImage = post.coverImage && !post.coverImage.endsWith(".svg") ? post.coverImage : "/og/tutorials";
 
   return {
     title: post.title,
     description: post.description,
     keywords: post.tags,
-    alternates: { canonical: `${siteConfig.url}${post.url}` },
+    alternates: { canonical: `${siteConfig.url}${post.url}`, types: { "text/markdown": `${siteConfig.url}${post.url}.md`, "application/rss+xml": `${siteConfig.url}/rss.xml` } },
     authors: [{ name: "Akash Panchal", url: siteConfig.url }],
     openGraph: {
       title: post.title,
@@ -81,6 +81,7 @@ export default function TutorialPage({ params }: Props) {
     dateModified: post.updatedAt ?? post.publishedAt,
     author: {
       "@type": "Person",
+      "@id": siteConfig.url + "/#person",
       name: "Akash Panchal",
       url: siteConfig.url,
     },
@@ -97,7 +98,7 @@ export default function TutorialPage({ params }: Props) {
     <main className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
       <Link
@@ -114,9 +115,12 @@ export default function TutorialPage({ params }: Props) {
             <h1 className="tut-title text-4xl sm:text-5xl">{post.title}</h1>
             <p className="tut-lede mt-5 text-xl">{post.description}</p>
             <div className="tut-meta mt-6 flex flex-wrap items-center gap-3">
-              <span>{formatDate(post.publishedAt)}</span>
+              <Link href="/">Akash Panchal</Link>
+              <span aria-hidden>·</span>
+              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
               <span aria-hidden>·</span>
               <span>{post.readingMinutes} min read</span>
+              <a className="ed-link" href={post.url + ".md"}>Markdown</a>
               {post.order != null && post.slugAsParams.startsWith("mastra-") && (
                 <>
                   <span aria-hidden>·</span>

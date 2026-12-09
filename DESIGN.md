@@ -20,3 +20,18 @@ Share run copies a link containing the task, active stage, and tool outcome. A r
 ## December 9 — Directory-inspired visual direction
 
 Supersedes the sketchbook visual direction for the home, project index, skills and bots directory. Reference: https://grok-bot.directory/ (branding extraction December 9: white #FFFFFF, primary #0A0A0A, muted #737373, secondary controls #F0F0F0, 68px hero / 20px section / 18px intro, pill controls). X VF is the reference font; use the existing platform's system sans stack instead of copying proprietary font files. Keep actual project images and distinct personal branding. Use compact rows with search, category filters, honest bot status, and expandable install/workflow details. Motion inspiration: 21st.dev's Animated Chip Tab, Motion Primitives and Animated Project Cards; original implementation using existing Framer Motion and lightweight CSS. Respect reduced motion, preserve keyboard access, and keep mobile navigation compact. No new animation dependency or copied brand artwork.
+
+
+### Micro-motion and color accents
+
+Preserve the directory's monochrome palette and typography. Give six bot concepts original expressive SVG silhouettes with stable role-specific color accents; the home and navigation use the neutral lab mark. Hover, keyboard focus, and touch activation produce a short spring-like greeting and a smiling expression, not an endless animation. The existing Claude mark (documented in public/tool-icons/README.md) identifies the agent skills library and the Claude Code-specific OneCue skill. Other skills and projects use semantic colored glyphs; technical expertise uses existing product marks. Copy feedback animates once when successful. Keep all status and interaction information available in text, no motion dependency for meaning, no new package, and no copied Grok mascot assets.
+
+
+### December 9 — Critique, polish and discoverability
+
+Reviewed the live rendered text and extracted styles against the directory reference, then applied Impeccable's critique/audit/polish approach (https://impeccable.style/) rather than replacing the design. Fix legacy theme leakage with stronger root tokens; preserve white surfaces and readable type. Social links use GitHub graphite, LinkedIn blue, and the classic Twitter blue bird as requested (the modern X mark is black). Make links real touch targets, consolidate the footer, and give images accurate responsive sizes. The existing skill agent-ready-nextjs informed discovery work. Use the observed final www host for canonicals, one Person entity, homepage ProfilePage, collection/breadcrumb data, page-specific share images, HTML-only sitemap and accurate Markdown/JSON catalogs. Explicit search crawler rules preserve existing training crawler policy. Do not publish fake bot install URLs, usage counts, OAuth or MCP endpoints. llms.txt and custom catalog files aid compatible readers; they are not Google ranking requirements. Run node scripts/verify-discoverability.mjs against a public deployment and check visual quality on phones and desktop before merging.
+
+
+### Footer and contact refinement
+
+The previous screenshot showed two unnecessarily boxed degrees, a redundant Contact badge, a giant gray call-to-action, and an unrelated Amazon metric in the contact area. Replace education with a plain, institution-first list and aligned dates. Use an open contact section with direct email, copy feedback, and a résumé link. Keep the existing career evidence under work experience. Consolidate footer copyright, colored social marks and writing links in a single horizontal group; retain the machine-readable disclosure. No new marketing cards, animations on noninteractive content, or invented credentials.

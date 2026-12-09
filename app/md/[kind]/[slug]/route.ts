@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { siteConfig } from "@/lib/site";
 import { articles, tutorials } from "#site/content";
 
 export const dynamic = "force-static";
@@ -38,6 +39,7 @@ export function GET(
   return new NextResponse(post.raw, {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
+      Link: "<" + siteConfig.url + post.url + '>; rel="canonical"',
       "Cache-Control": "public, max-age=3600, s-maxage=86400",
     },
   });
