@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import { FiArrowUpRight, FiBookOpen, FiBriefcase, FiCode, FiCpu, FiEdit3, FiFilm, FiGlobe, FiLayers, FiSearch, FiShield, FiTool, FiX } from "react-icons/fi";
+import { FiArrowUpRight, FiSearch, FiX } from "react-icons/fi";
+import { BotMark, SkillMark } from "./studio-marks";
 import { botPublications, publishedSkills, skillInstallCommand, skillsRepository } from "@/lib/publications";
 import CopyInstallCommand from "./copy-install-command";
 
@@ -35,17 +36,6 @@ const bots: Item[] = botPublications.map(bot => ({
   directoryUrl: bot.status === "published" ? bot.directoryUrl : undefined,
 }));
 
-const glyphs = [FiFilm, FiLayers, FiTool, FiBriefcase, FiBookOpen, FiGlobe, FiCode, FiCpu, FiEdit3, FiShield];
-const categoryGlyph = (item: Item, mode: Mode) => {
-  if (mode === "bots") return glyphs[bots.findIndex(bot => bot.id === item.id) % glyphs.length] || FiCpu;
-  if (item.category === "Writing") return FiEdit3;
-  if (item.category === "Agent safety") return FiShield;
-  if (item.category === "Learning") return FiBookOpen;
-  if (item.category === "Creative tools") return FiFilm;
-  if (item.category === "Agent context") return FiLayers;
-  return FiCode;
-};
-
 export default function DirectoryCatalog({ mode }: { mode: Mode }) {
   const items = mode === "bots" ? bots : skills;
   const [query, setQuery] = useState("");
@@ -75,9 +65,8 @@ export default function DirectoryCatalog({ mode }: { mode: Mode }) {
       <div className="studio-directory-list">
         <AnimatePresence initial={false}>
           {visible.map(item => {
-            const Glyph = categoryGlyph(item, mode);
             return <motion.article key={item.id} id={item.id} className="studio-directory-row" layout={reduce ? false : "position"} initial={reduce ? false : { opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: reduce ? 0 : 0.2 }}>
-              <div className="studio-directory-icon" aria-hidden="true"><Glyph /></div>
+              {mode === "bots" ? <BotMark slug={item.id} /> : <SkillMark name={item.id} category={item.category} />}
               <div className="studio-directory-content">
                 <h3>{item.name}</h3>
                 <p className="studio-row-meta">{item.category}{item.foundation ? " · Built on " + item.foundation : ""}</p>

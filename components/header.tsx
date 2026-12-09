@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
+import { BotMark, ClaudeMark } from "./studio-marks";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 
 const items = [
@@ -24,7 +25,7 @@ export default function Header() {
               const active = href === "/" ? pathname === href : pathname.startsWith(href) || (href === "/articles" && pathname.startsWith("/tutorials"));
               return <Link key={href} href={href} aria-current={active ? "page" : undefined} className={active ? "studio-nav-active" : ""} onClick={() => setOpen(false)}>
                 {active && !reduce && <motion.span layoutId="nav-pill" className="studio-nav-indicator" transition={{ type: "spring", stiffness: 400, damping: 38 }} />}
-                <span>{name}</span>
+                <span className="studio-nav-label">{name === "Bots" && <BotMark compact />}{name === "Skills" && <ClaudeMark compact />}{name}</span>
               </Link>;
             })}
           </div>
