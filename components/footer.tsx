@@ -1,30 +1,27 @@
-import React from "react";
 import Link from "next/link";
-
-function getYear() {
-  return new Date().getFullYear();
-}
+import SocialLinks from "./social-links";
 
 export default function Footer() {
-  return (
-    <footer className="ed-meta home-col mb-12" style={{ borderTop: "1px solid var(--line)", paddingTop: "2rem" }}>
-      <p className="mb-3">For agents: read my profile and explore the source material.</p>
-      <nav aria-label="Profile formats and writing" className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-        <Link href="/about.md" className="ed-link">about.md</Link>
-        <Link href="/profile.json" className="ed-link">profile.json</Link>
-        <Link href="/llms.txt" className="ed-link">llms.txt</Link>
-        <Link href="/bots" className="ed-link">Bots</Link>
-        <Link href="/skills" className="ed-link">Skills</Link>
-        <Link href="/projects" className="ed-link">Projects</Link>
-        <a href="https://twitter.com/akashp1712" className="ed-link">X</a>
-        <a href="https://www.linkedin.com/in/akashp1712" className="ed-link">LinkedIn</a>
-        <Link href="/tutorials" className="ed-link">Tutorials</Link>
-        <Link href="/articles" className="ed-link">Articles</Link>
-        <a href="/rss.xml" className="ed-link">RSS</a>
+  return <footer className="studio-footer">
+    <div className="studio-footer-main">
+      <div>
+        <Link href="/" className="studio-footer-name">Akash Panchal.</Link>
+        <p>AI systems engineer &amp; independent founder.</p>
+        <SocialLinks labels />
+      </div>
+      <nav aria-label="Explore portfolio" className="studio-footer-nav">
+        <Link href="/projects">Projects</Link><Link href="/bots">Bots</Link><Link href="/skills">Agent skills</Link>
+        <Link href="/articles">Articles</Link><Link href="/tutorials">Tutorials</Link><Link href="/#contact">Contact</Link>
       </nav>
-      <small className="block">
-        &copy; {getYear()} Akash Panchal
-      </small>
-    </footer>
-  );
+    </div>
+    <div className="studio-footer-bottom">
+      <small>© {new Date().getFullYear()} Akash Panchal</small>
+      <details className="studio-agent-disclosure"><summary>For agents &amp; developers</summary>
+        <nav aria-label="Machine-readable resources">
+          <a href="/about.md">About Markdown</a><a href="/profile.json">Profile JSON</a>
+          <a href="/llms.txt">llms.txt</a><a href="/catalog.json">Catalog JSON</a><a href="/rss.xml">RSS</a>
+        </nav>
+      </details>
+    </div>
+  </footer>;
 }
