@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FiCheck, FiCopy } from "react-icons/fi";
+import InteractiveIcon from "./interactive-icon";
 
 export default function CopyInstallCommand({ command }: { command: string }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
@@ -17,7 +17,7 @@ export default function CopyInstallCommand({ command }: { command: string }) {
     <div className="publication-command">
       <code>{command}</code>
       <button type="button" className="studio-copy-button" data-copied={status === "copied"} onClick={copy} aria-label={"Copy install command: " + command}>
-        {status === "copied" ? <FiCheck key="check" aria-hidden /> : <FiCopy key="copy" aria-hidden />}
+        {status === "copied" ? <InteractiveIcon key="check" name="check" size={16} play /> : <InteractiveIcon key="copy" name="copy" size={16} />}
         {status === "copied" ? "Copied" : "Copy"}
       </button>
       <span role="status" className={status === "failed" ? "publication-copy-error" : "sr-only"}>

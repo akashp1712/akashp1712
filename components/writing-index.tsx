@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CoverImage } from "@/components/cover-image";
-import { BsArrowRight } from "react-icons/bs";
+import InteractiveIcon from "./interactive-icon";
+import { FiArrowRight } from "react-icons/fi";
 
 export type IndexPost = {
   slug: string;
@@ -52,7 +53,7 @@ export function FeaturedPost({
           href={post.url}
           className="tut-meta ml-auto inline-flex items-center gap-1.5 hover:text-[var(--accent)]"
         >
-          Read <BsArrowRight />
+          Read <FiArrowRight aria-hidden />
         </Link>
       </div>
       {post.coverImage && (
@@ -97,7 +98,7 @@ export function PostRow({
           <span className="tut-index-mins">{post.readingMinutes} min</span>
         </div>
       </div>
-      <BsArrowRight className="tut-arrow hidden sm:block" />
+      <InteractiveIcon name="external" size={17} className="tut-arrow hidden sm:block" />
     </Link>
   );
 }
