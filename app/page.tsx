@@ -23,20 +23,23 @@ export default function Home() {
       <Writing />
 
       <Skills />
-      <section className="home-col notebook-cards" aria-labelledby="education-heading">
+      <section className="home-col studio-education" aria-labelledby="education-heading">
         <h2 id="education-heading">Education</h2>
-        <div className="degree-grid">
+        <ul className="studio-education-list">
           {[
-            ["Master’s degree in Computer Science", "Nirma University", "Ahmedabad", "2014–2016"],
-            ["Bachelor of Engineering in Computer Science", "NSIT", "Jetalpur, Ahmedabad", "2009–2013"],
-          ].map(([degree, school, location, dates]) => (
-            <article className="degree-card" key={school}>
-              <p className="degree-dates">{dates}</p>
-              <h3>{degree}</h3>
-              <p>{school} · {location}</p>
-            </article>
+            ["Nirma University", "Master’s degree in Computer Science", "Ahmedabad", "2014–2016"],
+            ["NSIT", "Bachelor of Engineering in Computer Science", "Jetalpur, Ahmedabad", "2009–2013"],
+          ].map(([school, degree, location, dates]) => (
+            <li className="studio-education-row" key={school}>
+              <div>
+                <h3>{school}</h3>
+                <p>{degree}</p>
+                <p className="studio-education-location">{location}</p>
+              </div>
+              <span className="studio-education-years">{dates}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
       <Contact />
     </main>
