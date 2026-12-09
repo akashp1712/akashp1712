@@ -32,6 +32,8 @@ const nextConfig = {
         source: "/tutorials/:slug.md",
         destination: "/md/tutorials/:slug",
       },
+      { source: "/.well-known/ai-catalog.json", destination: "/catalog.json" },
+      { source: "/.well-known/agent-skills/index.json", destination: "/skills.json" },
       {
         source: "/.well-known/llms.txt",
         destination: "/llms.txt",
