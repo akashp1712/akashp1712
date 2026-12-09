@@ -1,9 +1,10 @@
 import { experiencesData } from "./data";
+import { siteConfig } from "./site";
 
 export const profile = {
   name: "Akash Panchal",
   headline: "AI systems engineer at Salesforce. Ten years shipping production software.",
-  url: "https://akashpanchal.com",
+  url: siteConfig.url,
   jobTitle: "AI Systems Engineer",
   currentRole: {
     title: "AI Software Engineer",
@@ -72,10 +73,14 @@ export const profile = {
     },
   ],
   representations: {
-    markdown: "https://akashpanchal.com/about.md",
-    json: "https://akashpanchal.com/profile.json",
-    llms_txt: "https://akashpanchal.com/llms.txt",
-    resume: "https://akashpanchal.com/CV.pdf",
+    markdown: siteConfig.url + "/about.md",
+    json: siteConfig.url + "/profile.json",
+    llms_txt: siteConfig.url + "/llms.txt",
+    resume: siteConfig.url + "/CV.pdf",
+    catalog: siteConfig.url + "/catalog.json",
+    bots: siteConfig.url + "/bots.md",
+    agent_skills: siteConfig.url + "/skills.md",
+    projects: siteConfig.url + "/projects.md",
     github: "https://github.com/akashp1712",
     linkedin: "https://www.linkedin.com/in/akashp1712",
     x: "https://twitter.com/akashp1712",
@@ -136,8 +141,13 @@ Email: akashp1712@gmail.com
 - Structured profile: ${profile.representations.json}
 - Writing index: ${profile.representations.llms_txt}
 - Résumé: ${profile.representations.resume}
+- Bot experiments: ${profile.representations.bots}
+- Open-source agent skills: ${profile.representations.agent_skills}
+- Independent projects: ${profile.representations.projects}
+- Public catalog: ${profile.representations.catalog}
 - GitHub: ${profile.representations.github}
 - LinkedIn: ${profile.representations.linkedin}
+- Twitter: ${profile.representations.x}
 `;
 }
 

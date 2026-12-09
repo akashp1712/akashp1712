@@ -8,6 +8,7 @@ import "./publications.css";
 import "./studio.css";
 import { siteConfig } from "@/lib/site";
 import { profile } from "@/lib/profile";
+import JsonLd from "@/components/json-ld";
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -32,38 +33,6 @@ export const metadata = {
   ],
   authors: [{ name: "Akash Panchal", url: siteConfig.url }],
   creator: "Akash Panchal",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    title: siteConfig.name,
-    description: siteConfig.description,
-    images: [
-      {
-        url: "/cover-voice-agents.png",
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
-    creator: "@akashp1712",
-    images: ["/cover-voice-agents.png"],
-  },
-  alternates: {
-    canonical: siteConfig.url,
-    types: {
-      "application/rss+xml": `${siteConfig.url}/rss.xml`,
-      "text/markdown": `${siteConfig.url}/about.md`,
-      "application/json": `${siteConfig.url}/profile.json`,
-      "text/plain": `${siteConfig.url}/llms.txt`,
-    },
-  },
   other: {
     "llms-txt": `${siteConfig.url}/llms.txt`,
   },
@@ -81,6 +50,8 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${siteConfig.url}/#person`,
       name: profile.name,
+      alternateName: "akashp1712",
+      image: siteConfig.url + "/akash-graphite.webp",
       jobTitle: profile.jobTitle,
       worksFor: {
         "@type": "Organization",
@@ -119,17 +90,6 @@ const jsonLd = {
         "@id": `${siteConfig.url}/#person`,
       },
     },
-    {
-      "@type": "ItemList",
-      name: "Selected work",
-      itemListElement: profile.projects.map((project, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: project.name,
-        url: project.url,
-        description: project.focus,
-      })),
-    },
   ],
 };
 
@@ -143,10 +103,7 @@ export default function RootLayout({
       <body
         className={`${fraunces.variable} ${jetbrainsMono.variable} ${hankenGrotesk.variable} reading-root site-notebook relative overflow-x-hidden`}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={jsonLd} />
         {/* Warm paper backdrop pinned to the viewport */}
         <div aria-hidden className="reading-backdrop" />
 
