@@ -1,0 +1,40 @@
+.publication-page {
+  width: 100%; max-width: var(--notebook-width); margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 5rem) var(--notebook-gutter) 4rem;
+  color: var(--ink); font-family: var(--font-sans);
+}
+.publication-heading { margin-bottom: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--line); padding-bottom: 2rem; }
+.publication-heading h1 { font: 600 clamp(2.5rem, 5.5vw, 5.25rem)/1.08 var(--font-sans); letter-spacing: -.055em; max-width: 19ch; margin: .8rem 0 1.2rem; }
+.publication-heading > p:not(.publication-eyebrow), .publication-section-copy { max-width: 68ch; line-height: 1.6; color: var(--ink-soft); font-size: var(--reading-size); }
+.publication-eyebrow { font: 400 1rem/1.45 var(--font-mono); color: var(--ink-soft); }
+.publication-section-title { font: 600 clamp(1.7rem, 3vw, 2.6rem)/1.2 var(--font-sans); letter-spacing: -.03em; margin: 2rem 0 .75rem; }
+.publication-section-copy { margin: 0 0 1.5rem; }
+.publication-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.5rem); align-items: stretch; }
+.publication-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-raised); padding: clamp(1.1rem, 2.5vw, 2rem); scroll-margin-top: 1.5rem; }
+.publication-card:target { outline: 2px solid var(--accent); outline-offset: 4px; }
+.publication-card h2, .publication-card h3 { margin: .7rem 0 .75rem; color: var(--ink); font: 600 clamp(1.35rem, 2.5vw, 2rem)/1.2 var(--font-sans); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.publication-card p:not(.publication-eyebrow) { font-size: var(--reading-size); line-height: 1.55; color: var(--ink-soft); margin-bottom: .9rem; }
+.publication-card p.publication-summary { color: var(--ink); }
+.publication-card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; width: 100%; }
+.publication-status { font: 400 1rem/1.5 var(--font-sans); border: 1px solid var(--line); border-radius: 4px; padding: .15rem .5rem; }
+.publication-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.25rem; margin-top: 1.15rem; font-size: 1.05rem; }
+.publication-actions a, .publication-endnote a, .publication-inline-link { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--ink-faint); }
+.publication-actions a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; }
+.publication-card > .publication-actions { margin-top: auto; padding-top: .65rem; }
+.publication-actions a:hover, .publication-endnote a:hover { text-decoration-color: var(--accent); }
+.publication-io { width: 100%; border-block: 1px solid var(--line); padding: 1rem 0; margin: .5rem 0 1rem; }
+.publication-io > div + div { margin-top: .8rem; }
+.publication-io dt { color: var(--ink); font-weight: 600; font-size: 1rem; }
+.publication-io dd { margin: .2rem 0 0; color: var(--ink-soft); line-height: 1.55; }
+.publication-command { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; border: 1px solid var(--line); padding: .75rem; border-radius: 5px; margin: .4rem 0 1rem; background: var(--paper); }
+.publication-command code { flex: 1 1 13rem; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 .95rem/1.55 var(--font-mono); }
+.publication-command button { border: 1px solid var(--line); background: var(--paper-raised); border-radius: 4px; padding: .45rem .75rem; min-height: 44px; font: 600 1rem var(--font-sans); }
+.publication-copy-error { flex: 1 0 100%; font-size: 1rem; }
+.publication-endnote { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 2rem; max-width: 68ch; }
+.publication-endnote h2 { font: 600 1.7rem/1.25 var(--font-sans); margin-bottom: .7rem; }
+.publication-endnote p { margin-bottom: 1rem; color: var(--ink-soft); }
+.publication-grid-preview { margin: 1.5rem 0; }
+.publication-grid-preview .publication-card h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
+.publication-page :is(a,button):focus-visible, .publication-grid-preview a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 740px) { .publication-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .notebook-header nav div { column-gap: .8rem; row-gap: 0; } .notebook-header nav a { font-size: 1rem; } }

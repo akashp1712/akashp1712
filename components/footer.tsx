@@ -13,6 +13,11 @@ export default function Footer() {
         <Link href="/about.md" className="ed-link">about.md</Link>
         <Link href="/profile.json" className="ed-link">profile.json</Link>
         <Link href="/llms.txt" className="ed-link">llms.txt</Link>
+        <Link href="/bots" className="ed-link">Bots</Link>
+        <Link href="/skills" className="ed-link">Skills</Link>
+        <Link href="/projects" className="ed-link">Projects</Link>
+        <a href="https://twitter.com/akashp1712" className="ed-link">X</a>
+        <a href="https://www.linkedin.com/in/akashp1712" className="ed-link">LinkedIn</a>
         <Link href="/tutorials" className="ed-link">Tutorials</Link>
         <Link href="/articles" className="ed-link">Articles</Link>
         <a href="/rss.xml" className="ed-link">RSS</a>
