@@ -99,6 +99,9 @@ export function buildLlmsTxt() {
 - [VibeFrames](https://vibeframes.vercel.app): Agentic video workspace for editable Remotion compositions.
 - [AI SDK Patterns](https://ai-sdk-patterns.dev): Open-source TypeScript patterns, composer, and a 16-chapter learn track.
 - [Building Evercall](${siteConfig.url}/building-evercall): One line per week that actually shipped.
+- [Agent skills](${siteConfig.url}/skills): Open-source skills with source links and install commands.
+- [Bots](${siteConfig.url}/bots): Agent teammate experiments with explicit release status.
+- [Projects](${siteConfig.url}/projects): Independent work and open-source products.
 - [Articles](${siteConfig.url}/articles)
 - [Tutorials](${siteConfig.url}/tutorials)
 - [RSS](${siteConfig.url}/rss.xml)

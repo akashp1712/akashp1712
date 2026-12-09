@@ -1,4 +1,4 @@
-import AuthoredSkills from "@/components/authored-skills";
+import PublicationPreview from "@/components/publication-preview";
 import "./portfolio.css";
 import Writing from "@/components/writing";
 import Contact from "@/components/contact";
@@ -21,9 +21,10 @@ export default function Home() {
     <main className="portfolio flex flex-col items-center">
       <Intro />
       <Projects />
+      <PublicationPreview />
       <Experience />
       <Writing />
-      <AuthoredSkills />
+
       <Skills />
       <section className="home-col notebook-cards" aria-labelledby="education-heading">
         <h2 id="education-heading">Education</h2>

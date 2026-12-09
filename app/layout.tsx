@@ -4,6 +4,7 @@ import { fraunces, jetbrainsMono, hankenGrotesk } from "./_reading/fonts";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import "./notebook.css";
+import "./publications.css";
 import { siteConfig } from "@/lib/site";
 import { profile } from "@/lib/profile";
 
