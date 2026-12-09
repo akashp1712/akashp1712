@@ -2,7 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import { FiArrowUpRight, FiSearch, FiX } from "react-icons/fi";
+import { FiSearch, FiX } from "react-icons/fi";
+import { FaGithub } from "react-icons/fa";
+import InteractiveIcon from "./interactive-icon";
 import { BotMark, SkillMark } from "./studio-marks";
 import { botPublications, publishedSkills, skillInstallCommand, skillsRepository } from "@/lib/publications";
 import CopyInstallCommand from "./copy-install-command";
@@ -78,14 +80,14 @@ export default function DirectoryCatalog({ mode }: { mode: Mode }) {
                     {item.input && <p><strong>Input:</strong> {item.input}</p>}
                     {item.output && <p><strong>Intended output:</strong> {item.output}</p>}
                     {item.command && <CopyInstallCommand command={item.command} />}
-                    {item.source && <a href={item.source}>{mode === "skills" ? "View source" : "Explore foundation"} <FiArrowUpRight aria-hidden /></a>}
-                    {item.directoryUrl && <a href={item.directoryUrl}>Directory <FiArrowUpRight aria-hidden /></a>}
+                    {item.source && <a href={item.source}>{mode === "skills" ? "View source" : "Explore foundation"} <InteractiveIcon name="external" size={16} /></a>}
+                    {item.directoryUrl && <a href={item.directoryUrl}>Directory <InteractiveIcon name="external" size={16} /></a>}
                     <a href={"/" + mode + "#" + item.id}>Permalink</a>
                   </div>
                 </details>
               </div>
               <div className="studio-row-side">
-                {item.installUrl ? <a className="studio-pill" href={item.installUrl}>Add <FiArrowUpRight aria-hidden /></a> : mode === "skills" ? <a className="studio-pill" href={item.source}>Source <FiArrowUpRight aria-hidden /></a> : <span className="studio-status">{item.status}</span>}
+                {item.installUrl ? <a className="studio-pill" href={item.installUrl}>Add <InteractiveIcon name="external" size={16} /></a> : mode === "skills" ? <a className="studio-pill" href={item.source}><FaGithub aria-hidden />Source</a> : <span className="studio-status">{item.status}</span>}
               </div>
             </motion.article>;
           })}

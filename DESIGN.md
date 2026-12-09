@@ -35,3 +35,8 @@ Reviewed the live rendered text and extracted styles against the directory refer
 ### Footer and contact refinement
 
 The previous screenshot showed two unnecessarily boxed degrees, a redundant Contact badge, a giant gray call-to-action, and an unrelated Amazon metric in the contact area. Replace education with a plain, institution-first list and aligned dates. Use an open contact section with direct email, copy feedback, and a résumé link. Keep the existing career evidence under work experience. Consolidate footer copyright, colored social marks and writing links in a single horizontal group; retain the machine-readable disclosure. No new marketing cards, animations on noninteractive content, or invented credentials.
+
+
+### Curated motion and icon library pass
+
+Use actual MIT-licensed Lucide Animated icons (Home, Folder Open, File Text, Send, Arrow Up Right, Copy, Check, Book Text) on semantic navigation and action targets, keeping the existing expressive bot marks and Claude/product identities. Motion triggers from the full link/button via hover and keyboard focus, not a tiny icon. Magic UI Blur Fade lightly reveals actual project screenshots once, Interactive Hover Button is adapted as a link for the hero's primary CTA, and Scroll Progress appears only on article/tutorial detail pages. No additional card containers, custom cursor, endlessly looping decorative backgrounds, or new dependencies. Vendor sources, upstream commit references and licenses live in components/vendor. Existing SEO/AEO data and compact education/contact remain intact.

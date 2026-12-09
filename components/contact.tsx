@@ -1,4 +1,4 @@
-import { FiArrowUpRight } from "react-icons/fi";
+import InteractiveIcon from "./interactive-icon";
 import CopyEmail from "./copy-email";
 
 const email = "akashp1712@gmail.com";
@@ -13,11 +13,11 @@ export default function Contact() {
         </div>
         <div className="studio-contact-method">
           <a className="studio-email-address" href={`mailto:${email}`}>
-            <span>{email}</span><FiArrowUpRight aria-hidden />
+            <span>{email}</span><InteractiveIcon name="external" size={21} />
           </a>
           <div className="studio-contact-tools">
             <CopyEmail email={email} />
-            <a href="/CV.pdf" className="studio-contact-resume">View résumé <FiArrowUpRight aria-hidden /></a>
+            <a href="/CV.pdf" className="studio-contact-resume"><InteractiveIcon name="writing" size={16} />View résumé</a>
           </div>
         </div>
       </div>

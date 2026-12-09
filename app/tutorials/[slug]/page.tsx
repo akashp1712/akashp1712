@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { ScrollProgress } from "@/components/vendor/magicui/scroll-progress";
 import Link from "next/link";
 import { CoverImage } from "@/components/cover-image";
 import { tutorials } from "#site/content";
@@ -96,6 +97,7 @@ export default function TutorialPage({ params }: Props) {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <ScrollProgress />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
+import InteractiveIcon from "./interactive-icon";
 import { BotMark, ClaudeMark } from "./studio-marks";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 
@@ -25,12 +26,12 @@ export default function Header() {
               const active = href === "/" ? pathname === href : pathname.startsWith(href) || (href === "/articles" && pathname.startsWith("/tutorials"));
               return <Link key={href} href={href} aria-current={active ? "page" : undefined} className={active ? "studio-nav-active" : ""} onClick={() => setOpen(false)}>
                 {active && !reduce && <motion.span layoutId="nav-pill" className="studio-nav-indicator" transition={{ type: "spring", stiffness: 400, damping: 38 }} />}
-                <span className="studio-nav-label">{name === "Bots" && <BotMark compact />}{name === "Skills" && <ClaudeMark compact />}{name}</span>
+                <span className="studio-nav-label">{name === "Home" && <InteractiveIcon name="home" size={17} />}{name === "Projects" && <InteractiveIcon name="projects" size={17} />}{name === "Bots" && <BotMark compact />}{name === "Skills" && <ClaudeMark compact />}{name === "Writing" && <InteractiveIcon name="writing" size={17} />}{name}</span>
               </Link>;
             })}
           </div>
         </LayoutGroup>
-        <Link className="studio-pill studio-nav-contact" href="/#contact">Contact</Link>
+        <Link className="studio-pill studio-nav-contact" href="/#contact" onClick={() => setOpen(false)}><InteractiveIcon name="contact" size={17} />Contact</Link>
         <button className="studio-menu-toggle" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-controls="studio-navigation" aria-expanded={open} onClick={() => setOpen(v => !v)}>{open ? <FiX /> : <FiMenu />}</button>
       </nav>
     </header>

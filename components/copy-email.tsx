@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BsCheck2, BsClipboard } from "react-icons/bs";
+import InteractiveIcon from "./interactive-icon";
 
 export default function CopyEmail({ email }: { email: string }) {
   const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
@@ -24,7 +24,7 @@ export default function CopyEmail({ email }: { email: string }) {
   return (
     <div className="copy-email">
       <button type="button" onClick={copy} className="hero-work-link" data-copied={status === "copied"}>
-        {status === "copied" ? <BsCheck2 aria-hidden /> : <BsClipboard aria-hidden />}
+        {status === "copied" ? <InteractiveIcon key="check" name="check" size={16} play /> : <InteractiveIcon key="copy" name="copy" size={16} />}
         <span aria-live="polite">{status === "copied" ? "Email copied" : "Copy email"}</span>
       </button>
       {status === "manual" && <p role="status">Copy this address: <strong>{email}</strong></p>}
