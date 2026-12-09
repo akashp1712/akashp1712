@@ -155,3 +155,8 @@ body.site-notebook footer.ed-meta { font:400 14px/1.55 var(--font-sans); color:#
  .studio-header *, .studio-home *, .studio-catalog-page *, .studio-line > span { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
  .studio-project-media:hover img,.studio-library-card:hover svg,.studio-directory-row:hover svg { transform:none; }
 }
+
+/* Keep the selected background on non-animated controls, and let the actual shared-layout thumb travel when motion is enabled. */
+.studio-nav-active:has(.studio-nav-indicator), .studio-chips button.active:has(.studio-chip-indicator) { background:transparent; }
+.studio-nav-links a, .studio-chips button { -webkit-tap-highlight-color:transparent; }
+@media(max-width:360px) { .studio-wordmark { font-size:17px; } .studio-header-inner { gap:8px; } .studio-nav-contact { padding-inline:12px; } }
