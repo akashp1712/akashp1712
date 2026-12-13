@@ -96,7 +96,7 @@ export default function WorkWithMePage() {
       </section>
 
       <section className={styles.proof} aria-labelledby="proof-heading">
-        <div className={styles.sectionHead}><div><p className={styles.eyebrow}>Evidence, not promises</p><h2 id="proof-heading">See the systems I've built.</h2></div><Link href="/projects" className={styles.textAction}>All projects <InteractiveIcon name="external" size={17} /></Link></div>
+        <div className={styles.sectionHead}><div><p className={styles.eyebrow}>Evidence, not promises</p><h2 id="proof-heading">See the systems I’ve built.</h2></div><Link href="/projects" className={styles.textAction}>All projects <InteractiveIcon name="external" size={17} /></Link></div>
         <p>These independent products and open-source resources demonstrate my engineering approach, not past consulting engagements or guaranteed client results.</p>
         <div className={styles.proofGrid}>
           {[
@@ -115,8 +115,8 @@ export default function WorkWithMePage() {
       <section className={styles.inquiry} id="project-inquiry" aria-labelledby="inquiry-heading">
         <div>
           <p className={styles.eyebrow}>Start a conversation</p>
-          <h2 id="inquiry-heading">Tell me what you're building.</h2>
-          <p>Share the workflow, current stack, target outcome and rough budget. I'll assess the fit and propose a scope if it makes sense.</p>
+          <h2 id="inquiry-heading">Tell me what you’re building.</h2>
+          <p>Share the workflow, current stack, target outcome and rough budget. I’ll assess the fit and propose a scope if it makes sense.</p>
         </div>
         <div className={styles.inquiryActions}>
           <a className="studio-pill studio-pill-primary" href={projectInquiry()}><FiMail aria-hidden="true" /> Email me about a project</a>

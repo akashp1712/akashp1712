@@ -49,11 +49,11 @@
 .serviceRow { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, .95fr); gap: 16px 22px; align-items: start; padding: 25px 0; border-bottom: 1px solid var(--work-line); scroll-margin-top: 24px; }
 .serviceIcon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--work-bg, #f0f0f0); color: var(--work-tone, #0a0a0a); }
 .serviceIcon svg { width: 23px; height: 23px; }
-[data-tone="green"] { --work-tone: #23865e; --work-bg: #e9f7f0; }
-[data-tone="blue"] { --work-tone: #346ac6; --work-bg: #edf4ff; }
-[data-tone="amber"] { --work-tone: #966315; --work-bg: #fff5df; }
-[data-tone="clay"] { --work-tone: #b35f44; --work-bg: #fff1eb; }
-[data-tone="violet"] { --work-tone: #7954c7; --work-bg: #f3eeff; }
+.serviceIcon[data-tone="green"], .inviteTags span[data-tone="green"], .proofLink[data-tone="green"] { --work-tone: #23865e; --work-bg: #e9f7f0; }
+.serviceIcon[data-tone="blue"], .inviteTags span[data-tone="blue"], .proofLink[data-tone="blue"] { --work-tone: #346ac6; --work-bg: #edf4ff; }
+.serviceIcon[data-tone="amber"], .inviteTags span[data-tone="amber"], .proofLink[data-tone="amber"] { --work-tone: #966315; --work-bg: #fff5df; }
+.serviceIcon[data-tone="clay"], .inviteTags span[data-tone="clay"], .proofLink[data-tone="clay"] { --work-tone: #b35f44; --work-bg: #fff1eb; }
+.serviceIcon[data-tone="violet"], .inviteTags span[data-tone="violet"], .proofLink[data-tone="violet"] { --work-tone: #7954c7; --work-bg: #f3eeff; }
 :global(body.site-notebook) .serviceCopy h3 { font: 600 20px/1.25 var(--font-sans); letter-spacing: -.035em; margin: 0 0 8px; }
 .serviceCopy > p, .deliverable > p:not(.eyebrow) { font-size: 15px; color: #525252; line-height: 1.6; margin: 0; text-wrap: pretty; }
 .toolTags { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0 8px; }
