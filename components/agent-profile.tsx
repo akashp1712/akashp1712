@@ -22,11 +22,10 @@ const resources = [
     icon: "txt",
   },
   {
-    href: "/CV.pdf",
-    label: "Résumé",
-    kind: "PDF",
-    icon: "pdf",
-    download: true,
+    href: "/work-with-me.md",
+    label: "Paid engineering services",
+    kind: "Markdown",
+    icon: "md",
   },
 ];
 
@@ -93,18 +92,6 @@ export default function AgentProfile() {
                   </b>
                 </>
               );
-              if (resource.download) {
-                return (
-                  <a
-                    key={resource.href}
-                    href={resource.href}
-                    download
-                    className="agent-resource"
-                  >
-                    {inner}
-                  </a>
-                );
-              }
               return (
                 <Link key={resource.href} href={resource.href} className="agent-resource">
                   {inner}

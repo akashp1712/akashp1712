@@ -31,7 +31,7 @@ export default function Header() {
             })}
           </div>
         </LayoutGroup>
-        <Link className="studio-pill studio-nav-contact" href="/#contact" onClick={() => setOpen(false)}><InteractiveIcon name="contact" size={17} />Contact</Link>
+        <Link className="studio-pill studio-nav-contact" href="/work-with-me" aria-current={pathname === "/work-with-me" ? "page" : undefined} onClick={() => setOpen(false)}><InteractiveIcon name="contact" size={17} />Work with me</Link>
         <button className="studio-menu-toggle" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-controls="studio-navigation" aria-expanded={open} onClick={() => setOpen(v => !v)}>{open ? <FiX /> : <FiMenu />}</button>
       </nav>
     </header>

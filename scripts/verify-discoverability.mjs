@@ -7,7 +7,7 @@ async function get(path) {
   assert.equal(r.status, 200, path + ": expected HTTP 200");
   return r;
 }
-for (const path of ["/", "/bots", "/skills", "/projects", "/articles", "/tutorials", "/harness", "/building-evercall"]) {
+for (const path of ["/", "/bots", "/skills", "/projects", "/work-with-me", "/articles", "/tutorials", "/harness", "/building-evercall"]) {
   const html = await (await get(path)).text();
   assert.ok(html.includes('rel="canonical"'), path + ": missing canonical");
   assert.ok(html.includes(canonical + path), path + ": canonical host/path missing");
@@ -20,6 +20,18 @@ for (const kind of ["bots", "skills", "projects"]) {
   assert.ok((r.headers.get("link") || "").includes(canonical + "/" + kind));
   assert.ok((await r.text()).includes("## "));
 }
+const oldPdf = await fetch(base + "/CV.pdf", { redirect: "manual" });
+assert.ok([404, 410].includes(oldPdf.status), "Old résumé should not be served");
+const servicesMd = await get("/work-with-me.md");
+assert.match(servicesMd.headers.get("content-type") || "", /text\/markdown/);
+assert.ok((servicesMd.headers.get("link") || "").includes(canonical + "/work-with-me"));
+assert.match(await servicesMd.text(), /Context & token optimization/);
+assert.match((await get("/og/work")).headers.get("content-type") || "", /image\/png/);
+const profile = await (await get("/profile.json")).json();
+assert.ok(!profile.representations.resume && profile.paid_engagements.services.length === 5);
+for (const path of ["/", "/about.md", "/llms.txt", "/profile.json"]) {
+  assert.ok(!(await (await get(path)).text()).includes("/CV.pdf"), path + ": stale résumé link");
+}
 const catalog = await (await get("/catalog.json")).json();
 assert.equal(catalog.catalogs.length, 3);
 const bots = catalog.catalogs.find(x => x.kind === "bots").entries;
@@ -31,5 +43,6 @@ assert.match(await (await get("/llms.txt")).text(), /skills\.md/);
 assert.match((await get("/og/home")).headers.get("content-type") || "", /image\/png/);
 const sitemap = await (await get("/sitemap.xml")).text();
 assert.ok(sitemap.includes(canonical + "/skills"));
+assert.ok(sitemap.includes(canonical + "/work-with-me"));
 assert.ok(!sitemap.includes("<loc>" + canonical + "/skills.md"));
 console.log("Discovery smoke checks passed for " + base);

@@ -7,7 +7,7 @@
   <p>Agent runtimes by day. Independent agent products on a low-touch cadence — live, documented, still moving.</p>
 
   [![Website](https://img.shields.io/badge/Portfolio-akashpanchal.com-111?style=flat-square&logo=google-chrome&logoColor=white)](https://akashpanchal.com)
-  [![Résumé](https://img.shields.io/badge/Résumé-PDF-111?style=flat-square)](https://akashpanchal.com/CV.pdf)
+  [![Work with me](https://img.shields.io/badge/Work%20with%20me-AI%20engineering-111?style=flat-square)](https://www.akashpanchal.com/work-with-me)
   [![LinkedIn](https://img.shields.io/badge/LinkedIn-akashpanchal-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/akashp1712)
   [![Twitter](https://img.shields.io/badge/X-akashp1712-000?style=flat-square&logo=x&logoColor=white)](https://twitter.com/akashp1712)
 </div>
@@ -24,11 +24,17 @@ Before Salesforce: SMS platforms serving billions of messages, app-certification
 
 ---
 
+## Work with me
+
+I take on select paid, fixed-scope AI engineering projects with product teams and agencies: voice agents, production agent harnesses, context and token optimization, skills and MCP tools, and model routing and reliability. [Explore engagement options](https://www.akashpanchal.com/work-with-me).
+
+---
+
 ## Independent work
 
 ### [Evercall](https://evercall.app) — miss the call, keep the job
 
-AI call handler for Australian emergency plumbers, ready to onboard customers. Divert the line, triage, book, SMS the owner. Voice AI, LiveKit, WebRTC, tool calling.
+AI answering service for independent plumbing, drain and HVAC shops. Forward missed calls, capture job details, book a visit when a window is available and text the owner. Voice AI, LiveKit, WebRTC, tool calling.
 
 `Voice AI` · `LiveKit` · `Python` · `Next.js`
 
@@ -77,7 +83,7 @@ The parts most tutorials skip: latency, barge-in, turn-taking, tools that must n
 ---
 
 <div align="center">
-  <sub>Hiring managers: start with the résumé. Agents: start with about.md.</sub>
+  <sub>Product teams and agencies: start with Work with me. Agents: start with about.md.</sub>
 
   [![Email](https://img.shields.io/badge/Email-akashp1712@gmail.com-111?style=flat-square&logo=gmail&logoColor=white)](mailto:akashp1712@gmail.com)
   [![Website](https://img.shields.io/badge/Website-akashpanchal.com-111?style=flat-square&logo=google-chrome&logoColor=white)](https://akashpanchal.com)

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { InteractiveHoverLink } from "./vendor/magicui/interactive-hover-link";
 import InteractiveIcon from "./interactive-icon";
 import SocialLinks from "./social-links";
@@ -16,8 +17,8 @@ export default function Intro() {
       </h1>
       <p className="studio-lede studio-enter" style={{ animationDelay: "120ms" }}>At Salesforce, I work on the agent runtime for Marketing Cloud Content Studio. Independently, I build voice AI products, personal agents and open-source tools.</p>
       <div className="studio-actions studio-enter" style={{ animationDelay: "180ms" }}>
-        <InteractiveHoverLink href="/projects" label="Explore my work" />
-        <a href="/CV.pdf" className="studio-pill"><InteractiveIcon name="writing" size={17} />View résumé</a>
+        <InteractiveHoverLink href="/work-with-me" label="Work with me" />
+        <Link href="/projects" className="studio-pill"><InteractiveIcon name="projects" size={17} />Explore my work</Link>
       </div>
       <div className="studio-credentials studio-enter" style={{ animationDelay: "230ms" }}>
         <span>Salesforce · Previously Amazon &amp; McAfee</span>
