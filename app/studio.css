@@ -405,3 +405,82 @@ body.site-notebook .studio-contact-tools .hero-work-link[data-copied="true"] { c
   .studio-nav-contact { font-size:13px; min-height:44px; padding:8px 11px; }
   .studio-menu-toggle { flex:none; }
 }
+
+
+/* Company-level career history, with all role-level details retained. */
+body.site-notebook .studio-home .profile-company > summary {
+  min-height:72px;
+  padding-block:16px;
+}
+body.site-notebook .studio-home .profile-company > summary .profile-role small {
+  font-size:15px;
+  line-height:1.5;
+}
+body.site-notebook .studio-home .profile-company > summary:hover .profile-role {
+  text-decoration:none;
+}
+body.site-notebook .studio-home .profile-company > summary:hover .profile-role strong {
+  color:#404040;
+}
+body.site-notebook .studio-home .profile-company[open] .profile-employer {
+  box-shadow:0 0 0 1px #d4d4d4;
+}
+body.site-notebook .studio-home .profile-company[open] .role-chevron {
+  color:#737373;
+}
+body.site-notebook .studio-home .profile-company .profile-role-detail {
+  max-width:none;
+  padding:0 0 20px 56px;
+  color:#525252;
+  font:400 15px/1.65 var(--font-sans);
+}
+.profile-career-role { min-width:0; }
+.profile-career-role > p:first-of-type { margin:0 0 9px; }
+.profile-career-role > ul { max-width:78ch; margin:0; padding-left:17px; }
+.profile-career-role > p:not(.profile-career-stack) { max-width:78ch; }
+.profile-grouped-roles > .profile-career-role {
+  padding:15px 0 18px 17px;
+  border-left:1px solid #e5e5e5;
+}
+.profile-grouped-roles > .profile-career-role + .profile-career-role {
+  border-top:1px solid #e5e5e5;
+  padding-top:19px;
+}
+.profile-grouped-roles > .profile-career-role:last-child { padding-bottom:0; }
+.profile-career-role-heading {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:5px 18px;
+  margin:0 0 9px;
+}
+body.site-notebook .studio-home .profile-career-role-heading h3 {
+  color:#171717;
+  font:600 16px/1.4 var(--font-sans);
+  letter-spacing:-.02em;
+  margin:0;
+}
+.profile-career-role-heading > span { color:#666; font-size:13px; line-height:1.5; }
+.profile-career-stack {
+  margin:12px 0 0;
+  font-size:12px;
+  line-height:1.5;
+  color:#666;
+  overflow-wrap:anywhere;
+}
+.profile-career-record {
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  min-height:44px;
+  margin-top:6px;
+  font-size:13px;
+  color:#666;
+}
+.profile-career-record:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:600px) {
+  body.site-notebook .studio-home .profile-company .profile-role-detail { padding:0 0 18px 0; }
+  .profile-grouped-roles > .profile-career-role { padding-left:13px; }
+  .profile-career-role-heading { flex-direction:column; align-items:flex-start; }
+}

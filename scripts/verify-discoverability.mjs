@@ -20,6 +20,13 @@ for (const kind of ["bots", "skills", "projects"]) {
   assert.ok((r.headers.get("link") || "").includes(canonical + "/" + kind));
   assert.ok((await r.text()).includes("## "));
 }
+const homeHtml = await (await get("/")).text();
+for (const company of ["Salesforce", "Amazon", "McAfee", "Broadcom Limited"]) {
+  assert.equal(homeHtml.split('data-employer="' + company + '"').length - 1, 1, "Expected one company entry: " + company);
+}
+assert.equal(homeHtml.split('data-career-role="').length - 1, 7, "Keep all seven role details in server-rendered HTML");
+const salesforceDetails = homeHtml.match(/<details[^>]*data-employer="Salesforce"[^>]*>/)?.[0];
+assert.ok(salesforceDetails && /\bopen(?:=""|\s|>)/.test(salesforceDetails), "Salesforce should be expanded initially");
 const workHtml = await (await get("/work-with-me")).text();
 for (const label of ["Voice call flow", "Agent execution trace", "Context budget", "Typed tool call", "Model routing policy"]) assert.ok(workHtml.includes(label), "Missing service example: " + label);
 const oldPdf = await fetch(base + "/CV.pdf", { redirect: "manual" });
@@ -34,6 +41,7 @@ assert.match(await (await get("/llms.txt")).text(), /work-with-me\.md/);
 assert.match((await get("/og/work")).headers.get("content-type") || "", /image\/png/);
 const profile = await (await get("/profile.json")).json();
 assert.ok(!profile.representations.resume && profile.paid_engagements.services.length === 5);
+assert.equal(profile.experience.length, 7, "Preserve the seven individual career roles in JSON");
 assert.ok(!("indicative_budget_usd" in profile.paid_engagements));
 assert.equal(profile.paid_engagements.markdown, canonical + "/work-with-me.md");
 for (const service of profile.paid_engagements.services) assert.ok(service.url && service.evidence_url && service.proposed_deliverable && service.technologies.length);
