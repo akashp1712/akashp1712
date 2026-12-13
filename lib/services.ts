@@ -5,8 +5,7 @@ export const engagement = {
   title: "Work with me — AI engineering",
   description: "Independent AI engineering by Akash Panchal: voice agents, production agent harnesses, context and token optimization, skills, MCP tools, and model routing. Fixed-scope paid engagements for product teams and agencies.",
   email: "akashp1712@gmail.com",
-  budget: "US$3,000–5,000",
-  terms: "Indicative implementation sprint budget; focused audits and other scopes are quoted separately. Engagements depend on agreed scope, availability and conflict review.",
+  terms: "We agree on the scope, deliverables and acceptance criteria before starting. Engagements depend on availability and conflict review.",
   audience: "AI-native startups, product engineering teams, and agencies looking for a specialist engineering partner.",
 } as const;
 
@@ -61,7 +60,7 @@ export const engagementSteps = [
 
 export function projectInquiry(service?: string) {
   const subject = service ? "Project inquiry — " + service : "AI engineering project inquiry";
-  const body = ["Hi Akash,", "", "I'm interested in discussing a paid AI engineering project.", "", "Project / company:", "Problem or workflow:", "Current stack:", "Desired outcome:", "Budget and timeline:", "", "Thanks!"].join("\n");
+  const body = ["Hi Akash,", "", "I'm interested in discussing a paid AI engineering project.", "", "Project / company:", "Problem or workflow:", "Current stack:", "Desired outcome:", "Target timeline:", "", "Thanks!"].join("\n");
   return "mailto:" + engagement.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 }
 
@@ -74,7 +73,7 @@ export function buildServicesMarkdown() {
       "Focus: " + service.tools.join(", "),
       "Related independent work: [" + service.evidence.label + "](" + siteConfig.url + service.evidence.href + ")", "",
     ].join("\n")),
-    "## Engagement model", "", engagement.terms + " (" + engagement.budget + " indicative.)",
+    "## Engagement model", "", engagement.terms,
     ...engagementSteps.map(step => "- " + step.title + ": " + step.detail),
     "", "These are offered services, not claims of completed client engagements. Scope, acceptance criteria and any measurable improvement must be agreed and verified per project.",
     "", "## Contact", "", "Email: " + engagement.email, "Canonical page: " + siteConfig.url + engagement.path, "",

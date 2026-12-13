@@ -16,7 +16,7 @@
 .inviteCopy > p:not(.eyebrow) { max-width: 62ch; color: #525252; font-size: 15px; line-height: 1.65; margin: 0; }
 .inviteTags { display: flex; flex-wrap: wrap; gap: 9px 16px; margin-top: 16px; }
 .inviteTags span { display: inline-flex; align-items: center; gap: 5px; color: #525252; font-size: 12px; line-height: 1.4; }
-.inviteTags svg { width: 15px; height: 15px; color: var(--work-tone, #525252); }
+.inviteTags svg { width: 15px; height: 15px; color: #525252; }
 .inviteInner > a { justify-self: end; min-height: 44px; }
 
 .page { --work-line: #e5e5e5; --work-muted: #626262; }
@@ -39,7 +39,7 @@
 :global(body.site-notebook) .pipeline h2 { margin: 2px 0 4px; font: 600 16px/1.3 var(--font-sans); letter-spacing: -.02em; }
 .pipeline p { font-size: 13px; color: #525252; line-height: 1.55; margin: 0; }
 .cardFooter { display: flex; gap: 7px; align-items: flex-start; padding-top: 16px; border-top: 1px solid var(--work-line); font-size: 12px; line-height: 1.45; color: #525252; }
-.cardFooter svg { width: 16px; height: 16px; color: #23865e; flex: none; }
+.cardFooter svg { width: 16px; height: 16px; color: #525252; flex: none; }
 
 .section, .proof { padding-block: 36px 44px; border-top: 1px solid var(--work-line); }
 .sectionHead { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px 24px; margin-bottom: 23px; }
@@ -47,13 +47,13 @@
 .sectionHead > p { max-width: 36ch; font-size: 14px; color: #666; line-height: 1.5; margin: 0; }
 .services { border-top: 1px solid var(--work-line); }
 .serviceRow { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, .95fr); gap: 16px 22px; align-items: start; padding: 25px 0; border-bottom: 1px solid var(--work-line); scroll-margin-top: 24px; }
-.serviceIcon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--work-bg, #f0f0f0); color: var(--work-tone, #0a0a0a); }
+.serviceIcon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fafafa; color: #262626; border: 1px solid #e5e5e5; }
 .serviceIcon svg { width: 23px; height: 23px; }
-.serviceIcon[data-tone="green"], .inviteTags span[data-tone="green"], .proofLink[data-tone="green"] { --work-tone: #23865e; --work-bg: #e9f7f0; }
-.serviceIcon[data-tone="blue"], .inviteTags span[data-tone="blue"], .proofLink[data-tone="blue"] { --work-tone: #346ac6; --work-bg: #edf4ff; }
-.serviceIcon[data-tone="amber"], .inviteTags span[data-tone="amber"], .proofLink[data-tone="amber"] { --work-tone: #966315; --work-bg: #fff5df; }
-.serviceIcon[data-tone="clay"], .inviteTags span[data-tone="clay"], .proofLink[data-tone="clay"] { --work-tone: #b35f44; --work-bg: #fff1eb; }
-.serviceIcon[data-tone="violet"], .inviteTags span[data-tone="violet"], .proofLink[data-tone="violet"] { --work-tone: #7954c7; --work-bg: #f3eeff; }
+
+
+
+
+
 :global(body.site-notebook) .serviceCopy h3 { font: 600 20px/1.25 var(--font-sans); letter-spacing: -.035em; margin: 0 0 8px; }
 .serviceCopy > p, .deliverable > p:not(.eyebrow) { font-size: 15px; color: #525252; line-height: 1.6; margin: 0; text-wrap: pretty; }
 .toolTags { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0 8px; }
@@ -67,14 +67,19 @@
 .deliverable .textAction { margin-top: 5px; }
 .engagementSection { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 24px 42px; align-items: center; border-top: 1px solid var(--work-line); padding: 40px 0 48px; }
 .engagementSection > div:first-child > p:not(.eyebrow), .inquiry > div:first-child > p:not(.eyebrow) { margin: 12px 0 0; max-width: 56ch; font-size: 16px; line-height: 1.65; color: #525252; }
-.budgetCard { border: 1px solid var(--work-line); border-radius: 20px; padding: 24px; background: #fafafa; }
-.budget { font-size: clamp(30px, 3.9vw, 44px); font-weight: 600; color: #0a0a0a; line-height: 1.12; letter-spacing: -.055em; margin: 8px 0 10px; font-variant-numeric: tabular-nums; }
-.budgetCard > p:not(.eyebrow):not(.budget) { font-size: 14px; color: #525252; line-height: 1.55; }
-.budgetCard .budgetFoot { border-top: 1px solid var(--work-line); margin: 18px 0 0; padding-top: 14px; font-size: 12px !important; }
+
+
+
+
+.engagementDetails { padding: 0 0 0 24px; border-left: 1px solid var(--work-line); }
+:global(body.site-notebook) .engagementDetails h3 { font: 600 20px/1.3 var(--font-sans); letter-spacing: -.035em; margin: 9px 0; }
+.engagementDetails > p:not(.eyebrow) { font-size: 14px; line-height: 1.6; color: #525252; margin: 8px 0; }
+.engagementDetails .textAction { margin-top: 5px; }
+@media(max-width:800px) { .engagementDetails { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--work-line); } }
 .proof > p { font-size: 15px; color: #525252; line-height: 1.65; max-width: 70ch; margin: 0 0 20px; }
 .proofGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
 .proofLink { padding: 18px 19px; border: 1px solid var(--work-line); border-radius: 16px; min-width: 0; transition: border-color .2s, background .2s; }
-.proofLink > p { font-size: 12px; font-weight: 550; color: var(--work-tone); margin: 0 0 6px; }
+.proofLink > p { font-size: 12px; font-weight: 550; color: #666; margin: 0 0 6px; }
 :global(body.site-notebook) .proofLink h3 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 6px; font: 600 18px/1.3 var(--font-sans); letter-spacing: -.03em; }
 .proofLink > span { color: #525252; font-size: 14px; line-height: 1.5; }
 .proofLink:hover { background: #fafafa; border-color: #d0d0d0; }

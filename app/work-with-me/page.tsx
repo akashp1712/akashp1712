@@ -9,11 +9,11 @@ import styles from "@/components/work-with-me.module.css";
 export const metadata = pageMetadata("work", engagement.path, engagement.title, engagement.description, "/work-with-me.md");
 
 const serviceMarks = {
-  voice: { Icon: FiMic, tone: "green" },
-  harness: { Icon: FiLayers, tone: "blue" },
-  context: { Icon: FiActivity, tone: "amber" },
-  tools: { Icon: FiTool, tone: "clay" },
-  routing: { Icon: FiShuffle, tone: "violet" },
+  voice: { Icon: FiMic },
+  harness: { Icon: FiLayers },
+  context: { Icon: FiActivity },
+  tools: { Icon: FiTool },
+  routing: { Icon: FiShuffle },
 } as const;
 
 export default function WorkWithMePage() {
@@ -57,10 +57,10 @@ export default function WorkWithMePage() {
         </div>
         <div className={styles.services}>
           {engineeringServices.map((service) => {
-            const { Icon, tone } = serviceMarks[service.id];
+            const { Icon } = serviceMarks[service.id];
             return (
               <article className={styles.serviceRow} id={service.id} key={service.id}>
-                <div className={styles.serviceIcon} data-tone={tone} aria-hidden="true"><Icon /></div>
+                <div className={styles.serviceIcon} aria-hidden="true"><Icon /></div>
                 <div className={styles.serviceCopy}>
                   <h3>{service.title}</h3>
                   <p>{service.problem}</p>
@@ -87,11 +87,12 @@ export default function WorkWithMePage() {
           <p>{engagement.audience}</p>
           <p>We agree on scope, deliverables and acceptance criteria before the work starts. Communication is async-first, with scheduled calls when needed.</p>
         </div>
-        <div className={styles.budgetCard}>
-          <p className={styles.eyebrow}>Indicative implementation sprint</p>
-          <p className={styles.budget}>{engagement.budget}</p>
-          <p>Fixed-scope project pricing in USD. Focused audits and other scopes are quoted separately. Final fees depend on the agreed deliverables.</p>
-          <p className={styles.budgetFoot}>Engagements are subject to availability and conflict review.</p>
+        <div className={styles.engagementDetails}>
+          <p className={styles.eyebrow}>Engagements</p>
+          <h3>Focused projects, clear handoffs.</h3>
+          <p>Architecture reviews, focused implementation sprints and targeted improvements to existing AI systems.</p>
+          <p>Every project is subject to availability and conflict review.</p>
+          <a className={styles.textAction} href="#project-inquiry">Let’s discuss your project <FiArrowRight aria-hidden="true" /></a>
         </div>
       </section>
 
@@ -100,12 +101,12 @@ export default function WorkWithMePage() {
         <p>These independent products and open-source resources demonstrate my engineering approach, not past consulting engagements or guaranteed client results.</p>
         <div className={styles.proofGrid}>
           {[
-            { name: "Evercall", category: "Real-time voice", href: "/building-evercall", copy: "Call handling and reliable owner handoff.", tone: "green" },
-            { name: "VibeFrames", category: "Agent harness", href: "/projects#vibeframes", copy: "Typed tools and editable agent-generated artifacts.", tone: "blue" },
-            { name: "OneCue", category: "Context engineering", href: "/projects#onecue", copy: "Decision memory for coding agents.", tone: "amber" },
-            { name: "AI SDK Patterns", category: "Open source", href: "/projects#ai-sdk-patterns", copy: "Reusable patterns for building AI applications.", tone: "clay" },
+            { name: "Evercall", category: "Real-time voice", href: "/building-evercall", copy: "Call handling and reliable owner handoff." },
+            { name: "VibeFrames", category: "Agent harness", href: "/projects#vibeframes", copy: "Typed tools and editable agent-generated artifacts." },
+            { name: "OneCue", category: "Context engineering", href: "/projects#onecue", copy: "Decision memory for coding agents." },
+            { name: "AI SDK Patterns", category: "Open source", href: "/projects#ai-sdk-patterns", copy: "Reusable patterns for building AI applications." },
           ].map(item => (
-            <Link className={styles.proofLink} data-tone={item.tone} href={item.href} key={item.name}>
+            <Link className={styles.proofLink} href={item.href} key={item.name}>
               <p>{item.category}</p><h3>{item.name}<InteractiveIcon name="external" size={16} /></h3><span>{item.copy}</span>
             </Link>
           ))}
@@ -116,7 +117,7 @@ export default function WorkWithMePage() {
         <div>
           <p className={styles.eyebrow}>Start a conversation</p>
           <h2 id="inquiry-heading">Tell me what you’re building.</h2>
-          <p>Share the workflow, current stack, target outcome and rough budget. I’ll assess the fit and propose a scope if it makes sense.</p>
+          <p>Share the workflow, current stack, target outcome and preferred timeline. I’ll assess the fit and propose a scope if it makes sense.</p>
         </div>
         <div className={styles.inquiryActions}>
           <a className="studio-pill studio-pill-primary" href={projectInquiry()}><FiMail aria-hidden="true" /> Email me about a project</a>

@@ -29,6 +29,10 @@ assert.match(await servicesMd.text(), /Context & token optimization/);
 assert.match((await get("/og/work")).headers.get("content-type") || "", /image\/png/);
 const profile = await (await get("/profile.json")).json();
 assert.ok(!profile.representations.resume && profile.paid_engagements.services.length === 5);
+assert.ok(!("indicative_budget_usd" in profile.paid_engagements));
+for (const path of ["/work-with-me", "/work-with-me.md", "/about.md", "/profile.json", "/llms.txt"]) {
+  assert.ok(!/US\$3,000|Indicative implementation sprint budget|indicative_budget_usd/.test(await (await get(path)).text()), path + ": public pricing remains");
+}
 for (const path of ["/", "/about.md", "/llms.txt", "/profile.json"]) {
   assert.ok(!(await (await get(path)).text()).includes("/CV.pdf"), path + ": stale résumé link");
 }
