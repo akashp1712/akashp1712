@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FiActivity, FiArrowDownRight, FiArrowRight, FiCheck, FiChevronRight, FiCode, FiCpu, FiDatabase, FiFileText, FiGitBranch, FiLayers, FiMic, FiPhone, FiRefreshCw, FiShield, FiTool } from "react-icons/fi";
+import { FiActivity, FiArrowDownRight, FiArrowRight, FiCheck, FiChevronRight, FiCode, FiCpu, FiDatabase, FiGitBranch, FiLayers, FiMic, FiPhone, FiRefreshCw, FiShield, FiTool } from "react-icons/fi";
 import styles from "./engineering-micro-demos.module.css";
 
 type DemoKind = "voice" | "harness" | "context" | "tools" | "routing";
