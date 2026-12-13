@@ -3,7 +3,7 @@ import { ImageResponse } from "next/server";
 export const runtime = "edge";
 
 const cards: Record<string, { label: string; title: string; subtitle: string; color: string }> = {
-  work: { label: "INDEPENDENT AI ENGINEERING", title: "Make your agents work better.", subtitle: "Voice AI · Agent harnesses · Context · Tools & routing", color: "#262626" },
+  work: { label: "INDEPENDENT AI ENGINEERING", title: "Work with me.", subtitle: "Voice AI · Agent harnesses · Context · Tools & routing", color: "#262626" },
   home: { label: "ENGINEER & FOUNDER", title: "Building useful AI systems.", subtitle: "Agent runtimes · Voice AI · Open source", color: "#0a0a0a" },
   bots: { label: "BOT LAB", title: "Teammates for real work.", subtitle: "Agent experiments by Akash Panchal", color: "#7954c7" },
   skills: { label: "OPEN-SOURCE LIBRARY", title: "Skills for better agents.", subtitle: "Reusable workflows · Source · Installation", color: "#d97757" },

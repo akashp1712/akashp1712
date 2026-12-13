@@ -3,7 +3,7 @@ import { siteConfig } from "./site";
 export const engagement = {
   path: "/work-with-me",
   title: "Work with me — AI engineering",
-  description: "Independent AI engineering by Akash Panchal: voice agents, production agent harnesses, context and token optimization, skills, MCP tools, and model routing. Fixed-scope paid engagements for product teams and agencies.",
+  description: "Independent AI engineering by Akash Panchal: voice agents, production agent harnesses, context and token optimization, skills, MCP tools, and model routing. Independent freelance and consulting projects, scoped to the needs of AI-native startups, product engineering teams and agencies.",
   email: "akashp1712@gmail.com",
   terms: "We agree on the scope, deliverables and acceptance criteria before starting. Engagements depend on availability and conflict review.",
   audience: "AI-native startups, product engineering teams, and agencies looking for a specialist engineering partner.",
@@ -66,17 +66,17 @@ export function projectInquiry(service?: string) {
 
 export function buildServicesMarkdown() {
   return [
-    "# Work with Akash Panchal", "", engagement.description, "", "Who it is for: " + engagement.audience,
+    "# Work with Akash Panchal — Independent AI engineering", "", "> " + engagement.description, "", "Canonical page: " + siteConfig.url + engagement.path, "", "## About and engagement fit", "", "Akash Panchal is an AI systems engineer with a decade of experience building production software. His public portfolio lists work at Salesforce and previously Amazon and McAfee. Independent project work is separate from employer work.", "", "Who it is for: " + engagement.audience, "", "Engagement types: scoped freelance projects, technical consulting, architecture reviews, implementation and targeted improvements to existing agents. Remote collaboration is async-first; availability and scope are agreed individually.", "", "Not an agency with a claimed staff or client roster. The public projects below are engineering evidence, not consulting testimonials.",
     "", "## Services", "",
     ...engineeringServices.map(service => [
-      "### " + service.title, "", service.problem, "", "Proposed deliverable: " + service.deliverable,
+      "### " + service.title, "", "Service URL: " + siteConfig.url + engagement.path + "#" + service.id, "", "Problem: " + service.problem, "", "Proposed deliverable: " + service.deliverable,
       "Focus: " + service.tools.join(", "),
       "Related independent work: [" + service.evidence.label + "](" + siteConfig.url + service.evidence.href + ")", "",
     ].join("\n")),
     "## Engagement model", "", engagement.terms,
     ...engagementSteps.map(step => "- " + step.title + ": " + step.detail),
     "", "These are offered services, not claims of completed client engagements. Scope, acceptance criteria and any measurable improvement must be agreed and verified per project.",
-    "", "## Contact", "", "Email: " + engagement.email, "Canonical page: " + siteConfig.url + engagement.path, "",
+    "", "## How to inquire", "", "Contact: " + engagement.email, "LinkedIn: https://www.linkedin.com/in/akashp1712", "", "Include: company or project, current stack, the problem or workflow, target outcome, and desired timeline. No public pricing or guaranteed availability. Discuss scope and terms directly.", "", "## Related resources", "", "- [Independent projects](" + siteConfig.url + "/projects.md)", "- [Open-source agent skills](" + siteConfig.url + "/skills.md)", "- [Engineering profile](" + siteConfig.url + "/about.md)", "- [Structured profile](" + siteConfig.url + "/profile.json)", "- [Site discovery index](" + siteConfig.url + "/llms.txt)", "", "The website’s interactive examples are synthetic demonstrations only. They do not execute external tools, call real models, or represent measured client performance.", "",
   ].join("\n");
 }
 

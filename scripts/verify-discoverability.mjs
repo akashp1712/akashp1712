@@ -27,11 +27,16 @@ assert.ok([404, 410].includes(oldPdf.status), "Old résumé should not be served
 const servicesMd = await get("/work-with-me.md");
 assert.match(servicesMd.headers.get("content-type") || "", /text\/markdown/);
 assert.ok((servicesMd.headers.get("link") || "").includes(canonical + "/work-with-me"));
-assert.match(await servicesMd.text(), /Context & token optimization/);
+const serviceText = await servicesMd.text();
+for (const label of ["Voice AI agents", "Agent harness engineering", "Context & token optimization", "Skills, tools & MCP", "Model routing & reliability", "How to inquire", "Contact:", "Related resources"]) assert.ok(serviceText.includes(label), "Missing service Markdown content: " + label);
+assert.ok(workHtml.includes("/work-with-me.md"), "Missing visible Markdown discovery link");
+assert.match(await (await get("/llms.txt")).text(), /work-with-me\.md/);
 assert.match((await get("/og/work")).headers.get("content-type") || "", /image\/png/);
 const profile = await (await get("/profile.json")).json();
 assert.ok(!profile.representations.resume && profile.paid_engagements.services.length === 5);
 assert.ok(!("indicative_budget_usd" in profile.paid_engagements));
+assert.equal(profile.paid_engagements.markdown, canonical + "/work-with-me.md");
+for (const service of profile.paid_engagements.services) assert.ok(service.url && service.evidence_url && service.proposed_deliverable && service.technologies.length);
 for (const path of ["/work-with-me", "/work-with-me.md", "/about.md", "/profile.json", "/llms.txt"]) {
   assert.ok(!/US\$3,000|Indicative implementation sprint budget|indicative_budget_usd/.test(await (await get(path)).text()), path + ": public pricing remains");
 }
@@ -40,6 +45,7 @@ for (const path of ["/", "/about.md", "/llms.txt", "/profile.json"]) {
 }
 const catalog = await (await get("/catalog.json")).json();
 assert.equal(catalog.catalogs.length, 3);
+assert.equal(catalog.work_with_me.markdown, canonical + "/work-with-me.md");
 const bots = catalog.catalogs.find(x => x.kind === "bots").entries;
 for (const bot of bots) if (bot.status !== "published") assert.ok(!bot.installUrl);
 const skills = await (await get("/.well-known/agent-skills/index.json")).json();

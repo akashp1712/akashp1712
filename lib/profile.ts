@@ -181,7 +181,10 @@ export function buildPublicProfileJson() {
     paid_engagements: {
       url: siteConfig.url + engagement.path,
       terms: engagement.terms,
-      services: engineeringServices.map(service => ({ name: service.title, proposed_deliverable: service.deliverable })),
+      markdown: siteConfig.url + "/work-with-me.md",
+      inquiry_email: engagement.email,
+      audience: engagement.audience,
+      services: engineeringServices.map(service => ({ id: service.id, name: service.title, problem: service.problem, proposed_deliverable: service.deliverable, technologies: service.tools, url: siteConfig.url + engagement.path + "#" + service.id, evidence_url: siteConfig.url + service.evidence.href })),
     },
     skills: profile.skills,
     projects: profile.projects.map((p) => {
