@@ -60,6 +60,7 @@ export function buildPublicCatalog() {
   return {
     version: 1, author: "Akash Panchal", homepage: url + "/", profile: url + "/profile.json",
     llms_txt: url + "/llms.txt",
+    work_with_me: { url: url + "/work-with-me", markdown: url + "/work-with-me.md" },
     catalogs: (["bots", "skills", "projects"] as const).map(kind => ({ kind, name: catalogNames[kind], url: url + "/" + kind, markdown: url + "/" + kind + ".md", entries: catalogEntries[kind] })),
   };
 }

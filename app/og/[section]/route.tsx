@@ -3,6 +3,7 @@ import { ImageResponse } from "next/server";
 export const runtime = "edge";
 
 const cards: Record<string, { label: string; title: string; subtitle: string; color: string }> = {
+  work: { label: "INDEPENDENT AI ENGINEERING", title: "Work with me.", subtitle: "Voice AI · Agent harnesses · Context · Tools & routing", color: "#262626" },
   home: { label: "ENGINEER & FOUNDER", title: "Building useful AI systems.", subtitle: "Agent runtimes · Voice AI · Open source", color: "#0a0a0a" },
   bots: { label: "BOT LAB", title: "Teammates for real work.", subtitle: "Agent experiments by Akash Panchal", color: "#7954c7" },
   skills: { label: "OPEN-SOURCE LIBRARY", title: "Skills for better agents.", subtitle: "Reusable workflows · Source · Installation", color: "#d97757" },
@@ -26,7 +27,7 @@ export function GET(_request: Request, { params }: { params: { section: string }
         <div style={{ display: "flex", fontSize: 76, lineHeight: 1.06, letterSpacing: -4, fontWeight: 700, maxWidth: 980 }}>{card.title}</div>
       </div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "2px solid #e5e5e5", paddingTop: 24, fontSize: 26, color: "#525252" }}>
-        <span>{card.subtitle}</span><span style={{ display: "flex", gap: 8 }}><span style={{ width: 20, height: 20, borderRadius: 5, background: "#db477d" }} /><span style={{ width: 20, height: 20, borderRadius: 5, background: "#7954c7" }} /><span style={{ width: 20, height: 20, borderRadius: 5, background: "#23865e" }} /></span>
+        <span>{card.subtitle}</span><span style={{ display: "flex", gap: 8 }}><span style={{ width: 20, height: 20, borderRadius: 5, background: params.section === "work" ? "#262626" : "#db477d" }} /><span style={{ width: 20, height: 20, borderRadius: 5, background: params.section === "work" ? "#737373" : "#7954c7" }} /><span style={{ width: 20, height: 20, borderRadius: 5, background: params.section === "work" ? "#d4d4d4" : "#23865e" }} /></span>
       </div>
     </div>,
     { width: 1200, height: 630, headers: { "Cache-Control": "public, max-age=86400, s-maxage=604800" } }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import InteractiveIcon from "./interactive-icon";
 import CopyEmail from "./copy-email";
 
@@ -9,7 +10,7 @@ export default function Contact() {
       <div className="studio-contact-inner">
         <div className="studio-contact-copy">
           <h2 id="contact-heading">Say hello.</h2>
-          <p>For engineering roles, open-source collaborations or questions about my work, drop me an email.</p>
+          <p>For engineering roles, open-source collaborations or questions about my work, drop me an email. For paid projects, see the engagement options.</p>
         </div>
         <div className="studio-contact-method">
           <a className="studio-email-address" href={`mailto:${email}`}>
@@ -17,7 +18,7 @@ export default function Contact() {
           </a>
           <div className="studio-contact-tools">
             <CopyEmail email={email} />
-            <a href="/CV.pdf" className="studio-contact-resume"><InteractiveIcon name="writing" size={16} />View résumé</a>
+            <Link href="/work-with-me" className="hero-work-link"><InteractiveIcon name="contact" size={16} />Work with me</Link>
           </div>
         </div>
       </div>

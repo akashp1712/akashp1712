@@ -93,8 +93,9 @@ export function buildLlmsTxt() {
 - [Home](${siteConfig.url}): Software engineer building production AI systems at Salesforce. Agent runtimes, voice applications, and open-source tools.
 - [Profile JSON](${siteConfig.url}/profile.json): Structured career, skills, and selected work.
 - [About Markdown](${siteConfig.url}/about.md): Concise profile for agent retrieval.
-- [Résumé](${siteConfig.url}/CV.pdf)
-- [Evercall](https://evercall.app): AI call handler for Australian emergency plumbers.
+- [Work with me](${siteConfig.url}/work-with-me): Paid, project-based AI engineering services, proposed deliverables and inquiry details.
+- [Services Markdown](${siteConfig.url}/work-with-me.md): Agent-readable service descriptions, technical focus, proposed deliverables, related project evidence and direct project inquiry details. No public pricing.
+- [Evercall](https://evercall.app): AI answering service for independent plumbing, drain and HVAC shops.
 - [OneCue](https://onecue.sh): Decision memory that surfaces the prior decision a coding-agent change could break.
 - [VibeFrames](https://vibeframes.vercel.app): Agentic video workspace for editable Remotion compositions.
 - [AI SDK Patterns](https://ai-sdk-patterns.dev): Open-source TypeScript patterns, composer, and a 16-chapter learn track.

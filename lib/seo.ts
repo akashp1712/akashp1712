@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 
-export type SocialSection = "home" | "bots" | "skills" | "projects" | "writing" | "tutorials" | "harness" | "evercall";
+export type SocialSection = "home" | "bots" | "skills" | "projects" | "writing" | "tutorials" | "harness" | "evercall" | "work";
 
 export function pageMetadata(section: SocialSection, path: string, title: string, description: string, markdown?: string): Metadata {
   const url = siteConfig.url + path;

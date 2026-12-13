@@ -1,5 +1,6 @@
 import { experiencesData } from "./data";
 import { siteConfig } from "./site";
+import { engagement, engineeringServices } from "./services";
 
 export const profile = {
   name: "Akash Panchal",
@@ -67,7 +68,7 @@ export const profile = {
     {
       name: "Evercall",
       focus:
-        "AI call handler for Australian emergency plumbers, ready to onboard customers. Captures missed calls, triages jobs, books follow-up, SMSes the owner.",
+        "AI answering service for independent plumbing, drain and HVAC shops. Captures missed calls and sends the owner the details; books a visit when a window is available.",
       url: "https://evercall.app",
       status: "independent" as const,
     },
@@ -76,7 +77,8 @@ export const profile = {
     markdown: siteConfig.url + "/about.md",
     json: siteConfig.url + "/profile.json",
     llms_txt: siteConfig.url + "/llms.txt",
-    resume: siteConfig.url + "/CV.pdf",
+    work_with_me: siteConfig.url + engagement.path,
+    services_markdown: siteConfig.url + "/work-with-me.md",
     catalog: siteConfig.url + "/catalog.json",
     bots: siteConfig.url + "/bots.md",
     agent_skills: siteConfig.url + "/skills.md",
@@ -135,12 +137,19 @@ ${role.achievements.map((item) => `- ${item}`).join("\n")}`).join("\n\n")}
 
 Email: akashp1712@gmail.com
 
+## Work with Akash
+
+Independent, project-based AI engineering: ${engineeringServices.map(service => service.title).join(", ")}. ${engagement.terms}
+
+${profile.representations.work_with_me}
+
 ## Machine-readable
 
 - Portfolio: ${profile.url}
 - Structured profile: ${profile.representations.json}
 - Writing index: ${profile.representations.llms_txt}
-- Résumé: ${profile.representations.resume}
+- Paid engineering engagements: ${profile.representations.work_with_me}
+- Services Markdown: ${profile.representations.services_markdown}
 - Bot experiments: ${profile.representations.bots}
 - Open-source agent skills: ${profile.representations.agent_skills}
 - Independent projects: ${profile.representations.projects}
@@ -169,6 +178,14 @@ export function buildPublicProfileJson() {
       technologies: role.technologies,
     })),
     contact: { email: "akashp1712@gmail.com" },
+    paid_engagements: {
+      url: siteConfig.url + engagement.path,
+      terms: engagement.terms,
+      markdown: siteConfig.url + "/work-with-me.md",
+      inquiry_email: engagement.email,
+      audience: engagement.audience,
+      services: engineeringServices.map(service => ({ id: service.id, name: service.title, problem: service.problem, proposed_deliverable: service.deliverable, technologies: service.tools, url: siteConfig.url + engagement.path + "#" + service.id, evidence_url: siteConfig.url + service.evidence.href })),
+    },
     skills: profile.skills,
     projects: profile.projects.map((p) => {
       const row: {

@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import PublicationPreview from "@/components/publication-preview";
 import "./portfolio.css";
+import WorkInvite from "@/components/work-invite";
 import Writing from "@/components/writing";
 import Contact from "@/components/contact";
 import Experience from "@/components/experience";
@@ -18,6 +19,7 @@ export default function Home() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", "@id": siteConfig.url + "/#profile", url: siteConfig.url + "/", name: siteConfig.name, mainEntity: { "@id": siteConfig.url + "/#person" }, isPartOf: { "@id": siteConfig.url + "/#website" } }} />
       <Intro />
       <Projects />
+      <WorkInvite />
       <PublicationPreview />
       <Experience />
       <Writing />
