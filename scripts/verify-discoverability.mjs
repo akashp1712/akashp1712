@@ -20,6 +20,8 @@ for (const kind of ["bots", "skills", "projects"]) {
   assert.ok((r.headers.get("link") || "").includes(canonical + "/" + kind));
   assert.ok((await r.text()).includes("## "));
 }
+const workHtml = await (await get("/work-with-me")).text();
+for (const label of ["Voice call flow", "Agent execution trace", "Context budget", "Typed tool call", "Model routing policy"]) assert.ok(workHtml.includes(label), "Missing service example: " + label);
 const oldPdf = await fetch(base + "/CV.pdf", { redirect: "manual" });
 assert.ok([404, 410].includes(oldPdf.status), "Old résumé should not be served");
 const servicesMd = await get("/work-with-me.md");
