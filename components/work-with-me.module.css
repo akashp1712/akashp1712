@@ -7,7 +7,7 @@
 .inviteCopy p { max-width:58ch; color:#525252; font-size:15px; line-height:1.6; margin:0; }
 .inviteInner > a { flex:none; min-height:44px; }
 
-:global(body.site-notebook) .page { max-width:860px; --work-line:#e5e5e5; --work-muted:#666; padding-bottom:48px; }
+:global(body.site-notebook) .page:global(.publication-page.studio-catalog-page) { max-width:860px; --work-line:#e5e5e5; --work-muted:#666; padding-bottom:48px; }
 .intro { padding:clamp(38px,5vw,64px) 0 25px; text-align:left; }
 .identity { display:flex; align-items:center; gap:12px; }
 .avatar { flex:none; width:46px; height:46px; border-radius:50%; border:1px solid #e5e5e5; object-fit:cover; }
