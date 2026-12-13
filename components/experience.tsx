@@ -1,5 +1,6 @@
 import { BsChevronRight } from "react-icons/bs";
 import { experiencesData } from "@/lib/data";
+import { CareerHighlight, MarketingCloudOutcomes } from "./career-highlight";
 
 type Role = (typeof experiencesData)[number];
 
@@ -40,8 +41,9 @@ function RoleDetail({ role, grouped }: { role: Role; grouped: boolean }) {
           <span>{role.date}</span>
         </div>
       )}
-      <p>{role.description}</p>
-      <ul>{role.achievements.map(item => <li key={item}>{item}</li>)}</ul>
+      <p><CareerHighlight text={role.description} /></p>
+      {role.title === "Senior Software Engineer - Marketing Cloud, Salesforce" && <MarketingCloudOutcomes />}
+      <ul>{role.achievements.map(item => <li key={item}><CareerHighlight text={item} /></li>)}</ul>
       <p className="profile-career-stack">{role.technologies.join(" · ")}</p>
     </div>
   );

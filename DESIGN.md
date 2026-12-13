@@ -60,3 +60,8 @@ Supersedes the product-led landing-page layout above. The route now uses a compa
 ### December 13 — Company-level work experience
 
 Group the homepage career history by employer, retaining all seven original roles, dates, descriptions, achievements and technology lists in experiencesData. Salesforce is expanded by default and displays both its current AI role and earlier Marketing Cloud role in full. Amazon and Broadcom keep their compact disclosures; McAfee has one company header with an accurate overall tenure and a Backend & Mobile subtitle, with all three distinct roles and their original detail on expansion. One shared career-record link replaces repeated links. No claim rewriting, date rounding, or removal of career data from /about.md or /profile.json. Keep neutral dividers and genuine employer logo colors.
+
+
+### Career achievement emphasis
+
+Use Magic UI's Highlighter (https://magicui.design/docs/components/highlighter) and Aceternity's Highlight (https://ui.aceternity.com/components/hero-highlight) as references for restrained, original inline annotations. Technical contributions use stronger graphite text; exact measured outcomes and awards use a quiet neutral highlight. The Marketing Cloud role has one slim outcome strip with the existing approximately $10M annual customer saving, approximately 16-to-4-week ready-to-onboard change and Q3 2024 Quarter Award. Reuse Magic UI Number Ticker's upstream MIT-licensed viewport-count concept with the existing Framer Motion package; final value remains accessible and server-rendered, no new dependency. Preserve all career prose, approximation qualifiers, roles, dates, and Markdown/JSON data. No manufactured AI performance claims.

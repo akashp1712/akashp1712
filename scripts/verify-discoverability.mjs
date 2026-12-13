@@ -25,6 +25,8 @@ for (const company of ["Salesforce", "Amazon", "McAfee", "Broadcom Limited"]) {
   assert.equal(homeHtml.split('data-employer="' + company + '"').length - 1, 1, "Expected one company entry: " + company);
 }
 assert.equal(homeHtml.split('data-career-role="').length - 1, 7, "Keep all seven role details in server-rendered HTML");
+assert.ok(homeHtml.includes("Selected Marketing Cloud achievements"), "Missing career outcome strip");
+assert.ok(homeHtml.includes("career-highlight") && homeHtml.includes("career-keyword"), "Missing career text emphasis");
 const salesforceDetails = homeHtml.match(/<details[^>]*data-employer="Salesforce"[^>]*>/)?.[0];
 assert.ok(salesforceDetails && /\bopen(?:=""|\s|>)/.test(salesforceDetails), "Salesforce should be expanded initially");
 const workHtml = await (await get("/work-with-me")).text();
