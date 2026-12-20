@@ -50,20 +50,26 @@ export default function DirectoryCatalog({ mode }: { mode: Mode }) {
   }), [items, query, category]);
   return (
     <section className="studio-directory" aria-label={mode === "bots" ? "Bot directory" : "Skill directory"}>
-      <div className="studio-search">
-        <FiSearch aria-hidden />
-        <input value={query} onChange={e => setQuery(e.target.value)} placeholder={mode === "bots" ? "Search bots by name or purpose" : "Search skills by name or purpose"} aria-label={"Search " + mode} />
-        {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search"><FiX aria-hidden /></button>}
-      </div>
-      <LayoutGroup id={"directory-" + mode}>
-        <div className="studio-chips" role="group" aria-label="Filter by category">
-          {categories.map(value => <button type="button" key={value} aria-pressed={category === value} onClick={() => setCategory(value)} className={category === value ? "active" : ""}>
-            {category === value && !reduce && <motion.span layoutId={"filter-" + mode} className="studio-chip-indicator" transition={{ type: "spring", stiffness: 440, damping: 40 }} />}
-            <span>{value}</span>
-          </button>)}
-        </div>
-      </LayoutGroup>
-      <div className="studio-directory-heading"><h2>{mode === "bots" ? "Bot experiments" : "Open-source skills"} <span aria-live="polite">{visible.length}</span></h2><span>{mode === "bots" ? "Release status shown" : "Install from GitHub"}</span></div>
+      {items.length === 1 ? (
+        <h2 className="sr-only">{mode === "bots" ? "Bot experiment" : "Open-source skill"}</h2>
+      ) : (
+        <>
+          <div className="studio-search">
+            <FiSearch aria-hidden />
+            <input value={query} onChange={e => setQuery(e.target.value)} placeholder={mode === "bots" ? "Search bots by name or purpose" : "Search skills by name or purpose"} aria-label={"Search " + mode} />
+            {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search"><FiX aria-hidden /></button>}
+          </div>
+          <LayoutGroup id={"directory-" + mode}>
+            <div className="studio-chips" role="group" aria-label="Filter by category">
+              {categories.map(value => <button type="button" key={value} aria-pressed={category === value} onClick={() => setCategory(value)} className={category === value ? "active" : ""}>
+                {category === value && !reduce && <motion.span layoutId={"filter-" + mode} className="studio-chip-indicator" transition={{ type: "spring", stiffness: 440, damping: 40 }} />}
+                <span>{value}</span>
+              </button>)}
+            </div>
+          </LayoutGroup>
+          <div className="studio-directory-heading"><h2>{mode === "bots" ? "Bot experiments" : "Open-source skills"} <span aria-live="polite">{visible.length}</span></h2><span>{mode === "bots" ? "Release status shown" : "Install from GitHub"}</span></div>
+        </>
+      )}
       <div className="studio-directory-list">
         <AnimatePresence initial={false}>
           {visible.map(item => {
