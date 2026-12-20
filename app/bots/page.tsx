@@ -5,7 +5,7 @@ import DirectoryCatalog from "@/components/directory-catalog";
 import { BotMark } from "@/components/studio-marks";
 import { profile } from "@/lib/profile";
 
-export const metadata = pageMetadata("bots", "/bots", "AI bot experiments", "Specialized AI teammates for creators, founders and small businesses, with transparent release status and workflows.", "/bots.md");
+export const metadata = pageMetadata("bots", "/bots", "Motion Studio · Bot lab", "Motion Studio is a planned bot for turning YouTube scripts into animated explainers with editable source files. Explore the workflow and VibeFrames.", "/bots.md");
 
 export default function BotsPage() {
   return <main className="publication-page studio-catalog-page">
@@ -13,8 +13,8 @@ export default function BotsPage() {
       <JsonLd data={breadcrumb("Bots", "/bots")} />
     <header className="studio-catalog-hero">
       <p className="studio-eyebrow studio-eyebrow-mark"><BotMark compact /> The bot lab</p>
-      <h1 className="studio-headline"><span className="studio-line"><span>Teammates for real work.</span></span></h1>
-      <p className="studio-lede">Specialized AI agents for creators, developers and small businesses. Planned experiments are labeled until they're ready to install.</p>
+      <h1 className="studio-headline"><span className="studio-line"><span>Animation you can edit.</span></span></h1>
+      <p className="studio-lede">I’m planning Motion Studio for creators who want to change a line of narration, retime a scene or swap a visual without starting over.</p>
       <div className="studio-actions"><a href={profile.representations.x} className="studio-pill studio-pill-primary">Follow releases on X ↗</a><a href={profile.representations.linkedin} className="studio-pill">LinkedIn ↗</a></div>
     </header>
     <DirectoryCatalog mode="bots" />
